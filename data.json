@@ -1,0 +1,166 @@
+{
+  "artista": {
+    "nombre": "DANY BPM",
+    "logo": "images/logo-dany-bpm.webp",
+    "lema": "Hard Dance · Makina · Jumpstyle",
+    "foto_portada": "images/portada.webp",
+    "email_booking": "info@danybpm.com",
+    "presskit": "https://www.dropbox.com/sh/q5r2ql1t2hkz9ip/AACOd9B5CIgrTm_HekKyoeX8a?dl=0"
+  },
+  "redes": [
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/danybpm/"
+    },
+    {
+      "nombre": "Spotify",
+      "url": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+    },
+    {
+      "nombre": "YouTube",
+      "url": "https://www.youtube.com/danybpm"
+    },
+    {
+      "nombre": "SoundCloud",
+      "url": "https://soundcloud.com/danybpm"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/djdanybpm"
+    },
+    {
+      "nombre": "X / Twitter",
+      "url": "https://twitter.com/DanyBPM"
+    }
+  ],
+  "bio": {
+    "titular": "Uno de los DJ's y productores más relevantes de la escena Hard Dance & Remember del país",
+    "texto": "Ha sido DJ residente de salas como Pont Aeri, Chasis, Set4Dos o Cherrymoon (Bélgica), entre otras. Ha actuado en algunos de los mejores eventos hard de Holanda, Inglaterra, Alemania, Italia y Austria, y en muchísimos de los mejores eventos de España.\n\nCreador de éxitos virales como «Sara Perche Ti Amo», «Me Voy de Fiesta» o «Felicità», entre muchos otros, que acumulan millones de reproducciones. Es autor del libro «El sueño de ser DJ».\n\nCada domingo presenta LOS40 Hard Dance en LOS40 Dance. Tres de sus temas superan los cinco millones de reproducciones en Spotify, y en 2026 recibió el premio AEDYP a Mejor Productor de Música Electrónica de España.",
+    "cifras": [
+      {
+        "numero": "+25",
+        "texto": "años de carrera"
+      },
+      {
+        "numero": "+300",
+        "texto": "producciones"
+      },
+      {
+        "numero": "3",
+        "texto": "temas con +5M streams"
+      },
+      {
+        "numero": "AEDYP",
+        "texto": "Mejor Productor 2026"
+      }
+    ],
+    "foto": "images/bio.webp"
+  },
+  "noticias": [
+    {
+      "fecha": "2026-11-20",
+      "titulo": "Felicità supera los 5 millones de reproducciones",
+      "texto": "El tema con la voz de María Fernández sigue creciendo y ya pasa de los cinco millones en Spotify.",
+      "imagen": "",
+      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+    },
+    {
+      "fecha": "2026-11-06",
+      "titulo": "Kitsune Records lanza Seven Nation Army",
+      "texto": "Mon DJ, Joan Qveralt y Sold3k firman la nueva referencia del sello.",
+      "imagen": "",
+      "enlace": ""
+    },
+    {
+      "fecha": "2026-10-02",
+      "titulo": "Ya disponible: Dub-I-Dub",
+      "texto": "Versión original y extended mix, en todas las plataformas.",
+      "imagen": "",
+      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+    },
+    {
+      "fecha": "2026-03-10",
+      "titulo": "Premio AEDYP a Mejor Productor de España",
+      "texto": "Dany BPM recibe el premio a Mejor Productor de Música Electrónica de España.",
+      "imagen": "",
+      "enlace": ""
+    }
+  ],
+  "musica": {
+    "spotify_playlist": "https://open.spotify.com/embed/playlist/0Wrr3yQG52mQoV7FU71ZB3",
+    "lanzamientos": [
+      {
+        "titulo": "Dub-I-Dub",
+        "tipo": "Single · 2026",
+        "portada": "",
+        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+      },
+      {
+        "titulo": "Felicità",
+        "tipo": "Single",
+        "portada": "",
+        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+      },
+      {
+        "titulo": "Tumba la Casa",
+        "tipo": "Single",
+        "portada": "",
+        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+      },
+      {
+        "titulo": "Freedom (Makina Mix)",
+        "tipo": "Single",
+        "portada": "",
+        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+      }
+    ]
+  },
+  "tienda": [
+    {
+      "nombre": "Dany BPM Essentials Sample Pack",
+      "precio": "9,99 €",
+      "descripcion": "Kicks, leads y FX de hard dance listos para tu DAW.",
+      "imagen": "",
+      "enlace": ""
+    },
+    {
+      "nombre": "Dany BPM Sylenth1 Soundbank",
+      "precio": "4,99 €",
+      "descripcion": "Presets de Sylenth1 con el sonido de sus producciones.",
+      "imagen": "",
+      "enlace": ""
+    },
+    {
+      "nombre": "Libro «El sueño de ser DJ»",
+      "precio": "Consultar",
+      "descripcion": "Su experiencia en la cabina, contada en primera persona.",
+      "imagen": "",
+      "enlace": ""
+    }
+  ],
+  "kitsune": {
+    "logo": "images/kitsune-logo.webp",
+    "texto": "Kitsune Records es el sello de Dany BPM: makina, jumpstyle y hard dance con distribución mundial a través de Ditto Music. Lanzamos música propia y de artistas que comparten el mismo sonido.",
+    "email_demos": "info@danybpm.com",
+    "catalogo": [
+      {
+        "titulo": "Seven Nation Army",
+        "artista": "Mon DJ x Joan Qveralt x Sold3k",
+        "portada": "",
+        "enlace": ""
+      },
+      {
+        "titulo": "Dub-I-Dub",
+        "artista": "Dany BPM",
+        "portada": "",
+        "enlace": ""
+      },
+      {
+        "titulo": "With or Without You (Makina Version)",
+        "artista": "Kitsune Records",
+        "portada": "",
+        "enlace": ""
+      }
+    ]
+  }
+}
