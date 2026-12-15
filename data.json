@@ -129,22 +129,7 @@
       }
     ]
   },
-  "tienda": [
-    {
-      "nombre": "Dany BPM Essentials Sample Pack",
-      "precio": "9,99 €",
-      "descripcion": "Kicks, leads y FX de hard dance listos para tu DAW.",
-      "imagen": "",
-      "enlace": ""
-    },
-    {
-      "nombre": "Dany BPM Sylenth1 Soundbank",
-      "precio": "4,99 €",
-      "descripcion": "Presets de Sylenth1 con el sonido de sus producciones.",
-      "imagen": "",
-      "enlace": ""
-    }
-  ],
+  "tienda": [],
   "kitsune": {
     "logo": "images/kitsune-logo.webp",
     "texto": "Kitsune Records es el sello de Dany BPM: makina, jumpstyle y hard dance con distribución mundial a través de Ditto Music. Lanzamos música propia y de artistas que comparten el mismo sonido.",
@@ -175,5 +160,6 @@
     "texto": "Conoce todos los pasos de Dany BPM, desde sus inicios hasta el éxito.",
     "portada": "images/libro-el-sueno-de-ser-dj.webp",
     "enlace": "https://amzn.to/34oi9ik"
-  }
+  },
+  "tienda_proximamente": "Próximamente: nuevos sample packs y plugins de Dany BPM."
 }

@@ -97,6 +97,7 @@ content:
           - { name: texto, label: Texto, type: text }
           - { name: portada, label: Portada, type: image }
           - { name: enlace, label: Enlace de compra, type: string }
+      - { name: tienda_proximamente, label: "SHOP: texto cuando no hay productos", type: string }
       - name: tienda
         label: SHOP
         type: object

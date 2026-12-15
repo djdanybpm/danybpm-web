@@ -187,6 +187,8 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .prod p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .prod .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .prod .price{font:30px Anton,Impact,sans-serif;color:var(--y)}
+.soon{border:2px dashed #333;padding:28px;text-align:center;font:clamp(22px,3vw,32px) Anton,Impact,sans-serif;text-transform:uppercase;color:var(--mute)}
+.soon b{color:var(--y);font-weight:400}
 .book{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;background:var(--bg2);border:1px solid var(--line);padding:40px;margin-bottom:48px}
 .book .cv{box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-2deg)}
 .book .cv img{width:100%;display:block}
@@ -320,7 +322,8 @@ function render(d){
     $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
     addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   }
-  $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
+  if(!(d.tienda||[]).length){$('shopList').outerHTML=d.tienda_proximamente?`<div class="soon" id="shopList"><b>${esc(d.tienda_proximamente.split(':')[0])}</b>${d.tienda_proximamente.includes(':')?': '+esc(d.tienda_proximamente.split(':').slice(1).join(':')):''}</div>`:'<div id="shopList"></div>'}
+  else $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
 
   const mail=a.email_booking||'';
   $('mail').textContent=mail;$('mail').href='mailto:'+mail;
