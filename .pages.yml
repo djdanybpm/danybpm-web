@@ -54,16 +54,16 @@ content:
         label: MUSIC
         type: object
         fields:
-          - { name: spotify_playlist, label: Enlace embed de la playlist de Spotify, type: string }
-          - name: lanzamientos
-            label: Lanzamientos
+          - name: ultimo
+            label: Último lanzamiento (Last release)
             type: object
-            list: true
             fields:
               - { name: titulo, label: Título, type: string }
-              - { name: tipo, label: "Tipo / año", type: string }
+              - { name: subtitulo, label: "Línea debajo (artista · fecha)", type: string }
               - { name: portada, label: Portada, type: image }
-              - { name: enlace, label: Enlace (Spotify, Beatport...), type: string }
+              - { name: enlace, label: Enlace del botón Escuchar, type: string }
+              - { name: spotify_tema, label: Enlace del tema en Spotify (para el reproductor), type: string }
+          - { name: top_hits_playlist, label: Enlace de la playlist Top Hits en Spotify, type: string }
       - name: tienda
         label: SHOP
         type: object

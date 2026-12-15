@@ -87,33 +87,14 @@
     }
   ],
   "musica": {
-    "spotify_playlist": "https://open.spotify.com/embed/playlist/0Wrr3yQG52mQoV7FU71ZB3",
-    "lanzamientos": [
-      {
-        "titulo": "Dub-I-Dub",
-        "tipo": "Single · 2026",
-        "portada": "",
-        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-      },
-      {
-        "titulo": "Felicità",
-        "tipo": "Single",
-        "portada": "",
-        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-      },
-      {
-        "titulo": "Tumba la Casa",
-        "tipo": "Single",
-        "portada": "",
-        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-      },
-      {
-        "titulo": "Freedom (Makina Mix)",
-        "tipo": "Single",
-        "portada": "",
-        "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-      }
-    ]
+    "ultimo": {
+      "titulo": "Dub-I-Dub",
+      "subtitulo": "Dany BPM · Octubre 2026",
+      "portada": "images/dub-i-dub.webp",
+      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R",
+      "spotify_tema": ""
+    },
+    "top_hits_playlist": "https://open.spotify.com/playlist/0Wrr3yQG52mQoV7FU71ZB3"
   },
   "tienda": [
     {

@@ -119,24 +119,26 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 
 <style>
 #music{background:#0c0c0c}
-.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:56px}
-.rel a{text-decoration:none}
-.rel .cv{aspect-ratio:1;overflow:hidden;position:relative;background:#111}
-.rel .cv img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
-.rel a:hover img{transform:scale(1.05)}
-.rel .gen{position:absolute;inset:0;display:flex;align-items:end;padding:16px;background:linear-gradient(135deg,#ffe500,#ff9d00);color:#000;font:clamp(22px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
-.rel a:nth-child(2n) .gen{background:linear-gradient(135deg,#1b1b1b,#000);color:var(--y);border:1px solid #333}
-.rel h3{font-size:22px;margin:12px 0 2px}.rel small{color:var(--mute);font-weight:600}
+.last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
+.last .cv{aspect-ratio:1;overflow:hidden;box-shadow:0 30px 80px rgba(255,229,0,.12)}
+.last .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.last .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.last h3{font-size:clamp(52px,8vw,110px);margin:18px 0 6px}
+.last p{color:var(--mute);font-weight:600;margin:0 0 26px}
+.last iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:24px}
+.hits h3{font-size:clamp(40px,6vw,72px);margin-bottom:24px}
 .player{border:1px solid var(--line);background:#000}
-.player iframe{display:block;width:100%;height:380px;border:0}
+.player iframe{display:block;width:100%;height:560px;border:0}
 .plat{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-@media(max-width:760px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.last{grid-template-columns:1fr;gap:24px}.player iframe{height:480px}}
 </style>
 <section id="music"><div class="wrap">
-  <div class="head"><h2>Music</h2><a class="btn ghost" id="spLink" href="#">Todo en Spotify</a></div>
-  <div class="rel" id="relList"></div>
-  <div class="player" id="player"></div>
-  <div class="plat" id="plat"></div>
+  <div class="head"><h2>Music</h2></div>
+  <div class="last" id="last"></div>
+  <div class="hits"><h3>Top Hits</h3>
+    <div class="player" id="player"></div>
+    <div class="plat" id="plat"></div>
+  </div>
 </div></section>
 
 <style>
@@ -245,11 +247,10 @@ function render(d){
   const news=[...(d.noticias||[])].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
 
-  const m=d.musica||{};
-  $('relList').innerHTML=(m.lanzamientos||[]).map(r=>`<a href="${esc(r.enlace||'#')}" target="_blank" rel="noopener"><div class="cv">${r.portada?img(r.portada,r.titulo):`<div class="gen">${esc(r.titulo)}</div>`}</div><h3>${esc(r.titulo)}</h3><small>${esc(r.tipo)}</small></a>`).join('');
-  if(m.spotify_playlist)$('player').innerHTML=`<iframe src="${esc(m.spotify_playlist)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Dany BPM en Spotify"></iframe>`;
-  const sp=(d.redes||[]).find(r=>/spotify/i.test(r.nombre));
-  if(sp)$('spLink').href=sp.url;
+  const m=d.musica||{}, u=m.ultimo||{};
+  const emb=s=>String(s||'').replace('open.spotify.com/','open.spotify.com/embed/').replace('/embed/embed/','/embed/').split('?')[0];
+  if(u.titulo)$('last').innerHTML=`<div class="cv">${img(u.portada,u.titulo,'Portada')}</div><div><span class="lbl">Last release</span><h3>${esc(u.titulo)}</h3><p>${esc(u.subtitulo)}</p><a class="btn" href="${esc(u.enlace||'#')}" target="_blank" rel="noopener">Escuchar ahora</a>${u.spotify_tema?`<iframe src="${esc(emb(u.spotify_tema))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(u.titulo)} en Spotify"></iframe>`:''}</div>`;
+  if(m.top_hits_playlist)$('player').innerHTML=`<iframe src="${esc(emb(m.top_hits_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Top Hits de Dany BPM en Spotify"></iframe>`;
   $('plat').innerHTML=(d.redes||[]).filter(r=>/spotify|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join('');
 
   $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
