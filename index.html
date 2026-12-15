@@ -262,7 +262,7 @@ function render(d){
   $('bioTxt').innerHTML=String(b.texto||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
   $('stats').innerHTML=(b.cifras||[]).map(c=>`<div><b>${esc(c.numero)}</b><span>${esc(c.texto)}</span></div>`).join('');
 
-  const news=[...(d.noticias||[])].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+  const news=d.noticias||[];
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
 
   const m=d.musica||{}, u=m.ultimo||{};

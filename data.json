@@ -58,27 +58,6 @@
   },
   "noticias": [
     {
-      "fecha": "2026-11-20",
-      "titulo": "Felicità supera los 5 millones de reproducciones",
-      "texto": "El tema con la voz de María Fernández sigue creciendo y ya pasa de los cinco millones en Spotify.",
-      "imagen": "",
-      "enlace": "https://www.instagram.com/p/Df13kAGslpH/"
-    },
-    {
-      "fecha": "2026-11-06",
-      "titulo": "Kitsune Records lanza Seven Nation Army",
-      "texto": "Mon DJ, Joan Qveralt y Sold3k firman la nueva referencia del sello.",
-      "imagen": "",
-      "enlace": ""
-    },
-    {
-      "fecha": "2026-10-02",
-      "titulo": "Ya disponible: Dub-I-Dub",
-      "texto": "Versión original y extended mix, en todas las plataformas.",
-      "imagen": "",
-      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-    },
-    {
       "fecha": "2026-03-10",
       "titulo": "Premio AEDYP a Mejor Productor de España",
       "texto": "Dany BPM recibe el premio a Mejor Productor de Música Electrónica de España.",
@@ -91,6 +70,20 @@
       "texto": "Dany BPM presenta junto a Rebeca y Sofía Cristo el remix en Fiesta de Telecinco.",
       "imagen": "",
       "enlace": "https://www.instagram.com/p/DXmzF25DMuw/"
+    },
+    {
+      "fecha": "2026-11-20",
+      "titulo": "Felicità supera los 5 millones de reproducciones",
+      "texto": "El tema con la voz de María Fernández sigue creciendo y ya pasa de los cinco millones en Spotify.",
+      "imagen": "",
+      "enlace": "https://www.instagram.com/p/Df13kAGslpH/"
+    },
+    {
+      "fecha": "2026-10-02",
+      "titulo": "Ya disponible: Dub-I-Dub",
+      "texto": "Versión original y extended mix, en todas las plataformas.",
+      "imagen": "",
+      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
     }
   ],
   "musica": {
