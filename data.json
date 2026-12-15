@@ -87,6 +87,14 @@
     }
   ],
   "musica": {
+    "radio": {
+      "etiqueta": "Radio · Podcast",
+      "titulo": "LOS40 Hard Dance",
+      "texto": "Escucha el programa de Dany BPM en LOS40 Dance.",
+      "horario": "Domingos de 22:00 a 23:00",
+      "imagen": "images/los40-hard-dance.webp",
+      "enlace": "https://los40.com/podcast/los40-hard-dance-los40-os/"
+    },
     "ultimo": {
       "titulo": "Dub-I-Dub",
       "subtitulo": "Dany BPM · Octubre 2026",

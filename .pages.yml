@@ -61,6 +61,16 @@ content:
         label: MUSIC
         type: object
         fields:
+          - name: radio
+            label: Programa de radio (arriba del todo)
+            type: object
+            fields:
+              - { name: etiqueta, label: Etiqueta, type: string }
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: string }
+              - { name: horario, label: Horario, type: string }
+              - { name: imagen, label: Imagen cuadrada, type: image }
+              - { name: enlace, label: Enlace al podcast, type: string }
           - name: ultimo
             label: Último lanzamiento (Last release)
             type: object

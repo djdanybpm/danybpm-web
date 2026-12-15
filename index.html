@@ -120,6 +120,14 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 <style>
 #music{background:#0c0c0c}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
+.radio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:110px}
+.radio .cv{aspect-ratio:1;overflow:hidden;order:2;box-shadow:0 30px 80px rgba(126,211,33,.18)}
+.radio .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.radio .lbl{display:inline-block;background:#7ed321;color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.radio h3{font-size:clamp(52px,7.5vw,104px);margin:18px 0 14px}
+.radio p{color:#d6d6d6;font-size:19px;margin:0 0 6px}
+.radio .when{color:#7ed321;font-weight:800;font-size:17px;text-transform:uppercase;margin:0 0 28px}
+@media(max-width:760px){.radio{grid-template-columns:1fr;gap:24px;margin-bottom:72px}.radio .cv{order:0}}
 .last .cv{aspect-ratio:1;overflow:hidden;box-shadow:0 30px 80px rgba(255,229,0,.12)}
 .last .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .last .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
@@ -166,6 +174,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 </style>
 <section id="music"><div class="wrap">
   <div class="head"><h2>Music</h2></div>
+  <div class="radio" id="radio"></div>
   <div class="last" id="last"></div>
   <div class="hits"><h3>Top Hits</h3>
     <div class="player" id="player"></div>
@@ -297,6 +306,9 @@ function render(d){
 
   const m=d.musica||{}, u=m.ultimo||{};
   const emb=s=>String(s||'').replace('open.spotify.com/','open.spotify.com/embed/').replace('/embed/embed/','/embed/').split('?')[0];
+  const rd=m.radio||{};
+  if(rd.titulo)$('radio').innerHTML=`<div class="cv">${img(rd.imagen,rd.titulo,'Imagen del programa')}</div><div><span class="lbl">${esc(rd.etiqueta||'Radio')}</span><h3>${esc(rd.titulo)}</h3><p>${esc(rd.texto)}</p>${rd.horario?`<p class="when">${esc(rd.horario)}</p>`:''}${rd.enlace?`<a class="btn" href="${esc(rd.enlace)}" target="_blank" rel="noopener">Escuchar el programa</a>`:''}</div>`;
+  else $('radio').remove();
   if(u.titulo)$('last').innerHTML=`<div class="cv">${img(u.portada,u.titulo,'Portada')}</div><div><span class="lbl">Last release</span><h3>${esc(u.titulo)}</h3><p>${esc(u.subtitulo)}</p><a class="btn" href="${esc(u.enlace||'#')}" target="_blank" rel="noopener">Escuchar ahora</a>${u.spotify_tema?`<iframe src="${esc(emb(u.spotify_tema))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(u.titulo)} en Spotify"></iframe>`:''}</div>`;
   if(m.top_hits_playlist)$('player').innerHTML=`<iframe src="${esc(emb(m.top_hits_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Top Hits de Dany BPM en Spotify"></iframe>`;
   const ytId=s=>{const m=String(s||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
