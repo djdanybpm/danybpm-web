@@ -144,6 +144,24 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .clip p{color:var(--mute);font-weight:600;margin:0 0 26px}
 .ses h3{font-size:clamp(40px,6vw,72px);margin-bottom:24px}
 .ses .fr{aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.dls h3{font-size:clamp(40px,6vw,72px);margin-bottom:8px}
+.dls>p{color:var(--mute);margin:0 0 28px}
+.dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dl{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.dl img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.dl .b{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.dl h4{font:22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.dl small{color:var(--mute);font-weight:600}
+.dl .btn{justify-content:center;margin-top:auto}
+@media(max-width:900px){.dlg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .card{background:#111;border:2px solid var(--y);max-width:460px;width:100%;padding:32px;text-align:center;position:relative}
+.modal h3{font-size:44px;margin:0 0 8px;color:var(--y)}
+.modal p{color:#d6d6d6;margin:0 0 22px}
+.modal .soc2{display:grid;gap:10px}
+.modal .soc2 a{justify-content:center}
+.modal .x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
 @media(max-width:760px){.last{grid-template-columns:1fr;gap:24px}.player iframe{height:480px}.clip{grid-template-columns:1fr;gap:24px}.vids{margin-top:72px;gap:72px}}
 </style>
 <section id="music"><div class="wrap">
@@ -156,6 +174,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="vids">
     <div class="clip" id="clip"></div>
     <div class="ses" id="ses"></div>
+    <div class="dls" id="descargas"></div>
   </div>
 </div></section>
 
@@ -238,6 +257,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--y)}
 </style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><button class="x" id="mx" aria-label="Cerrar">×</button><h3 id="mt">¡Disfrútalo!</h3><p>Tu descarga ya ha empezado. Si te mola, sígueme para no perderte las próximas.</p><div class="soc2" id="msoc"></div></div></div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Dany BPM · Barcelona</span><a href="#top">Volver arriba ↑</a></div></footer>
 
 <script>
@@ -290,6 +310,16 @@ function render(d){
 
   const lb=d.libro||{};
   if(lb.titulo){$('book').hidden=false;$('book').innerHTML=`<div class="cv">${img(lb.portada,lb.titulo,'Portada del libro')}</div><div><span class="lbl">Libro</span><h3>${esc(lb.titulo)}</h3><p>${esc(lb.texto)}</p>${lb.enlace?`<a class="btn" href="${esc(lb.enlace)}" target="_blank" rel="noopener">Comprar</a>`:''}</div>`}
+  const dls=m.descargas||[];
+  if(dls.length){
+    $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small><a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a></div></div>`).join('')}</div>`;
+    $('msoc').innerHTML=(d.redes||[]).filter(r=>/spotify|instagram|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn${/spotify/i.test(r.nombre)?'':' ghost'}" href="${esc(r.url)}" target="_blank" rel="noopener">Sígueme en ${esc(r.nombre)}</a>`).join('');
+    $('descargas').addEventListener('click',e=>{if(e.target.closest('.dlb'))setTimeout(()=>{$('modal').hidden=false;$('mx').focus()},400)});
+    const close=()=>{$('modal').hidden=true};
+    $('mx').addEventListener('click',close);
+    $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  }
   $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
 
   const mail=a.email_booking||'';
@@ -305,7 +335,7 @@ function render(d){
   $('cat').innerHTML=(k.catalogo||[]).map(c=>link(c.enlace,`<span class="c">${c.portada?img(c.portada,c.titulo):''}</span><span><h3>${esc(c.titulo)}</h3><small>${esc(c.artista)}</small></span><span class="go">${c.enlace?'Escuchar →':''}</span>`,'')).join('');
 }
 
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
 }
 </script>
 </body>

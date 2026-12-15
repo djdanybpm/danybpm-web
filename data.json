@@ -101,7 +101,33 @@
       "miniatura": "images/sube-que-te-llevo.webp",
       "youtube": "https://www.youtube.com/watch?v=nWLSq2nfprY"
     },
-    "sesiones_playlist": "https://www.youtube.com/playlist?list=PLJHHHzQYiSUNZr7foeB3MbNmWyKMY8L3_"
+    "sesiones_playlist": "https://www.youtube.com/playlist?list=PLJHHHzQYiSUNZr7foeB3MbNmWyKMY8L3_",
+    "descargas": [
+      {
+        "titulo": "Agárrame (Dany BPM Vice City Edit)",
+        "artista": "Chimbala x Omega",
+        "portada": "images/dl-agarrame.webp",
+        "archivo": "descargas/Chimbala x Omega - Agarrame (Dany BPM Vice City Edit).mp3"
+      },
+      {
+        "titulo": "Jamaican Bam Bam (Jumpstyle Remix)",
+        "artista": "Dany BPM",
+        "portada": "images/dl-jamaican-bam-bam.webp",
+        "archivo": "descargas/Dany BPM - Jamaican Bam Bam (Jumpstyle Remix).mp3"
+      },
+      {
+        "titulo": "Rumore Kimiko",
+        "artista": "Dany BPM",
+        "portada": "images/dl-rumore-kimiko.webp",
+        "archivo": "descargas/Dany BPM - Rumore Kimiko.mp3"
+      },
+      {
+        "titulo": "Disturbing Paradise (Dany BPM Bootleg)",
+        "artista": "Ueberrest",
+        "portada": "images/dl-ueberrest.webp",
+        "archivo": "descargas/Ueberrest - Disturbing Paradise (Dany BPM Bootleg).mp3"
+      }
+    ]
   },
   "tienda": [
     {

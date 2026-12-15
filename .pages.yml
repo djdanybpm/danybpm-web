@@ -1,6 +1,13 @@
 media:
-  input: images
-  output: /images
+  - name: imagenes
+    label: Imágenes
+    input: images
+    output: /images
+  - name: descargas
+    label: Descargas MP3
+    input: descargas
+    output: /descargas
+    extensions: [mp3]
 
 content:
   - name: web
@@ -73,6 +80,15 @@ content:
               - { name: miniatura, label: Miniatura, type: image }
               - { name: youtube, label: Enlace de YouTube, type: string }
           - { name: sesiones_playlist, label: Enlace de la lista de YouTube Sesiones en directo, type: string }
+          - name: descargas
+            label: Free downloads
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: artista, label: Artista, type: string }
+              - { name: portada, label: Portada, type: image }
+              - { name: archivo, label: Archivo MP3, type: file, options: { media: descargas } }
       - name: libro
         label: LIBRO (en SHOP)
         type: object
