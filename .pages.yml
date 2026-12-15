@@ -73,6 +73,14 @@ content:
               - { name: miniatura, label: Miniatura, type: image }
               - { name: youtube, label: Enlace de YouTube, type: string }
           - { name: sesiones_playlist, label: Enlace de la lista de YouTube Sesiones en directo, type: string }
+      - name: libro
+        label: LIBRO (en SHOP)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: portada, label: Portada, type: image }
+          - { name: enlace, label: Enlace de compra, type: string }
       - name: tienda
         label: SHOP
         type: object

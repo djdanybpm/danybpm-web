@@ -168,9 +168,17 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .prod p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .prod .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .prod .price{font:30px Anton,Impact,sans-serif;color:var(--y)}
+.book{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;background:var(--bg2);border:1px solid var(--line);padding:40px;margin-bottom:48px}
+.book .cv{box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.book .cv img{width:100%;display:block}
+.book .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.book h3{font-size:clamp(44px,6vw,80px);margin:18px 0 12px}
+.book p{color:#d6d6d6;font-size:18px;max-width:46ch;margin:0 0 28px}
+@media(max-width:760px){.book{grid-template-columns:1fr;gap:28px;padding:24px}.book .cv{max-width:240px}}
 </style>
 <section id="shop"><div class="wrap">
   <div class="head"><h2>Shop</h2></div>
+  <div class="book" id="book" hidden></div>
   <div class="shop" id="shopList"></div>
 </div></section>
 
@@ -280,6 +288,8 @@ function render(d){
   if(lid)$('ses').innerHTML=`<h3>Sesiones en directo</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${lid}&rel=0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Sesiones en directo de Dany BPM"></iframe></div><div class="plat"><a class="btn ghost" href="https://www.youtube.com/playlist?list=${lid}" target="_blank" rel="noopener">Ver todas en YouTube</a></div>`;
   $('plat').innerHTML=(d.redes||[]).filter(r=>/spotify|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join('');
 
+  const lb=d.libro||{};
+  if(lb.titulo){$('book').hidden=false;$('book').innerHTML=`<div class="cv">${img(lb.portada,lb.titulo,'Portada del libro')}</div><div><span class="lbl">Libro</span><h3>${esc(lb.titulo)}</h3><p>${esc(lb.texto)}</p>${lb.enlace?`<a class="btn" href="${esc(lb.enlace)}" target="_blank" rel="noopener">Comprar</a>`:''}</div>`}
   $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
 
   const mail=a.email_booking||'';

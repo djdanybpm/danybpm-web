@@ -117,13 +117,6 @@
       "descripcion": "Presets de Sylenth1 con el sonido de sus producciones.",
       "imagen": "",
       "enlace": ""
-    },
-    {
-      "nombre": "Libro «El sueño de ser DJ»",
-      "precio": "Consultar",
-      "descripcion": "Su experiencia en la cabina, contada en primera persona.",
-      "imagen": "",
-      "enlace": ""
     }
   ],
   "kitsune": {
@@ -150,5 +143,11 @@
         "enlace": ""
       }
     ]
+  },
+  "libro": {
+    "titulo": "El sueño de ser DJ",
+    "texto": "Conoce todos los pasos de Dany BPM, desde sus inicios hasta el éxito.",
+    "portada": "images/libro-el-sueno-de-ser-dj.webp",
+    "enlace": "https://amzn.to/34oi9ik"
   }
 }
