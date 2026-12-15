@@ -140,28 +140,9 @@
   "tienda": [],
   "kitsune": {
     "logo": "images/kitsune-logo.webp",
-    "texto": "Kitsune Records es el sello de Dany BPM: makina, jumpstyle y hard dance con distribución mundial a través de Ditto Music. Lanzamos música propia y de artistas que comparten el mismo sonido.",
-    "email_demos": "info@danybpm.com",
-    "catalogo": [
-      {
-        "titulo": "Seven Nation Army",
-        "artista": "Mon DJ x Joan Qveralt x Sold3k",
-        "portada": "",
-        "enlace": ""
-      },
-      {
-        "titulo": "Dub-I-Dub",
-        "artista": "Dany BPM",
-        "portada": "",
-        "enlace": ""
-      },
-      {
-        "titulo": "With or Without You (Makina Version)",
-        "artista": "Kitsune Records",
-        "portada": "",
-        "enlace": ""
-      }
-    ]
+    "texto": "Kitsune Records es el sello de Dany BPM, para todos los géneros hard y con distribución mundial. Lanzamos música propia y de artistas que comparten el mismo sonido.",
+    "email_demos": "demos@kitsunerecords.com",
+    "releases_playlist": "https://open.spotify.com/playlist/5qyHezokfUfmj7ctj2YGWg"
   },
   "libro": {
     "titulo": "El sueño de ser DJ",

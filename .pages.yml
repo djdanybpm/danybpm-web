@@ -125,12 +125,4 @@ content:
           - { name: logo, label: Logo del sello, type: image }
           - { name: texto, label: Texto, type: text }
           - { name: email_demos, label: Email para demos, type: string }
-          - name: catalogo
-            label: Catálogo
-            type: object
-            list: true
-            fields:
-              - { name: titulo, label: Título, type: string }
-              - { name: artista, label: Artista, type: string }
-              - { name: portada, label: Portada, type: image }
-              - { name: enlace, label: Enlace, type: string }
+          - { name: releases_playlist, label: Enlace de la playlist RELEASES en Spotify, type: string }

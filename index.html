@@ -249,6 +249,10 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .cat h3{font-size:22px}.cat small{color:var(--mute);font-weight:600}
 .cat .go{color:#e8432e;font-weight:800;font-size:13px;text-transform:uppercase}
 #kitsune .btn{background:#e8432e;border-color:#e8432e;color:#000}#kitsune .btn:hover{background:transparent;color:#e8432e}
+.kmail{margin:14px 0 0!important;color:var(--mute)!important;font-size:15px!important}
+.relh{font-size:clamp(40px,6vw,72px);margin-bottom:20px}
+.sq{aspect-ratio:1;border:1px solid #25304a;background:#000;border-radius:12px;overflow:hidden}
+.sq iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:760px){.kit{grid-template-columns:1fr;gap:24px}}
 </style>
 <section id="kitsune"><div class="wrap">
@@ -258,8 +262,9 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
       <h2 id="kTit">Kitsune <span>Records</span></h2>
       <p id="kTxt"></p>
       <a class="btn" id="kDemo" href="#">Envía tu demo</a>
+      <p class="kmail" id="kMail"></p>
     </div>
-    <div class="cat" id="cat"></div>
+    <div class="rel2"><h3 class="relh">Releases</h3><div class="sq" id="kpl"></div></div>
   </div>
 </div></section>
 
@@ -347,7 +352,8 @@ function render(d){
   if(k.logo){$('klogo').src=k.logo;$('klogo').hidden=false;$('kTit').className='sr'}
   $('kTxt').textContent=k.texto||'';
   $('kDemo').href='mailto:'+(k.email_demos||mail)+'?subject=Demo%20Kitsune%20Records';
-  $('cat').innerHTML=(k.catalogo||[]).map(c=>link(c.enlace,`<span class="c">${c.portada?img(c.portada,c.titulo):''}</span><span><h3>${esc(c.titulo)}</h3><small>${esc(c.artista)}</small></span><span class="go">${c.enlace?'Escuchar →':''}</span>`,'')).join('');
+  $('kMail').textContent=(k.email_demos||mail);
+  if(k.releases_playlist)$('kpl').innerHTML=`<iframe src="${esc(emb(k.releases_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Releases de Kitsune Records en Spotify"></iframe>`;
 }
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
