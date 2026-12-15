@@ -101,7 +101,14 @@
       "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R",
       "spotify_tema": ""
     },
-    "top_hits_playlist": "https://open.spotify.com/playlist/0Wrr3yQG52mQoV7FU71ZB3"
+    "top_hits_playlist": "https://open.spotify.com/playlist/0Wrr3yQG52mQoV7FU71ZB3",
+    "videoclip": {
+      "titulo": "Sube que te llevo",
+      "artistas": "Dany BPM x Me Das Mucho Amor",
+      "miniatura": "images/sube-que-te-llevo.webp",
+      "youtube": "https://www.youtube.com/watch?v=nWLSq2nfprY"
+    },
+    "sesiones_playlist": "https://www.youtube.com/playlist?list=PLJHHHzQYiSUNZr7foeB3MbNmWyKMY8L3_"
   },
   "tienda": [
     {

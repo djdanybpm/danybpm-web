@@ -64,6 +64,15 @@ content:
               - { name: enlace, label: Enlace del botón Escuchar, type: string }
               - { name: spotify_tema, label: Enlace del tema en Spotify (para el reproductor), type: string }
           - { name: top_hits_playlist, label: Enlace de la playlist Top Hits en Spotify, type: string }
+          - name: videoclip
+            label: Videoclip destacado
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: artistas, label: Artistas, type: string }
+              - { name: miniatura, label: Miniatura, type: image }
+              - { name: youtube, label: Enlace de YouTube, type: string }
+          - { name: sesiones_playlist, label: Enlace de la lista de YouTube Sesiones en directo, type: string }
       - name: tienda
         label: SHOP
         type: object
