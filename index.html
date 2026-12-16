@@ -176,14 +176,23 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 <style>
 #music{background:#0c0c0c}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
-.radio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:110px}
-.radio .cv{aspect-ratio:1;overflow:hidden;order:2;box-shadow:0 30px 80px rgba(126,211,33,.18)}
-.radio .cv img{width:100%;height:100%;object-fit:cover;display:block}
-.radio .lbl{display:inline-block;background:#7ed321;color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
-.radio h3{font-size:clamp(52px,7.5vw,104px);margin:18px 0 14px}
-.radio p{color:#d6d6d6;font-size:19px;margin:0 0 6px}
-.radio .when{color:#7ed321;font-weight:800;font-size:17px;text-transform:uppercase;margin:0 0 28px}
-@media(max-width:760px){.radio{grid-template-columns:1fr;gap:24px;margin-bottom:72px}.radio .cv{order:0}}
+.radio{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;margin-bottom:110px;overflow:hidden;background:linear-gradient(115deg,#3f7d00 0%,#5aa300 38%,#6cb600 70%,#6fba01 100%);color:#061200;box-shadow:0 40px 120px rgba(110,186,1,.22)}
+.radio::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(190,255,60,.35) 1.6px,transparent 2.2px) 0 0/16px 16px;-webkit-mask:linear-gradient(100deg,#000 0%,transparent 45%);mask:linear-gradient(100deg,#000 0%,transparent 45%);pointer-events:none}
+.radio .tx{position:relative;z-index:1;padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.radio .cv{position:relative;min-height:100%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%);mask:linear-gradient(90deg,transparent 0,#000 22%)}
+.radio .cv img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.radio:hover .cv img{transform:scale(1.04)}
+.radio .air{display:inline-flex;align-items:center;gap:10px;background:#061200;color:#b6ff3b;font-weight:800;font-size:13px;padding:7px 14px;text-transform:uppercase;letter-spacing:.08em}
+.radio .air i{width:9px;height:9px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 0 0 rgba(255,45,45,.7);animation:air 1.6s infinite}
+@keyframes air{70%{box-shadow:0 0 0 9px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
+.radio h3{font-size:clamp(56px,7.5vw,116px);line-height:.88;margin:22px 0 16px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.radio h3 b{display:block;color:#061200;font-weight:inherit}
+.radio p{color:#0d2400;font-size:19px;font-weight:600;margin:0 0 8px}
+.radio .when{display:inline-block;background:#fff;color:#061200;font-weight:800;font-size:16px;text-transform:uppercase;padding:8px 14px;margin:8px 0 28px;transform:rotate(-1.5deg)}
+.radio .btn{background:#061200;color:#b6ff3b;border-color:#061200}.radio .btn:hover{background:transparent;color:#061200}
+.radio .wv{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:end;gap:3px;padding:0 6px;opacity:.28;pointer-events:none;z-index:0}
+.radio .wv i{flex:1;background:#061200;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+@media(max-width:760px){.radio{grid-template-columns:1fr;margin-bottom:72px}.radio .cv{order:-1;aspect-ratio:1;-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}.radio .tx{padding:0 24px 80px;margin-top:-40px}}
 .last .cv{aspect-ratio:1;overflow:hidden;box-shadow:0 30px 80px rgba(255,229,0,.12)}
 .last .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .last .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
@@ -383,7 +392,7 @@ function render(d){
   const m=d.musica||{}, u=m.ultimo||{};
   const emb=s=>String(s||'').replace('open.spotify.com/','open.spotify.com/embed/').replace('/embed/embed/','/embed/').split('?')[0];
   const rd=m.radio||{};
-  if(rd.titulo)$('radio').innerHTML=`<div class="cv">${img(rd.imagen,rd.titulo,'Imagen del programa')}</div><div><span class="lbl">${esc(rd.etiqueta||'Radio')}</span><h3>${esc(rd.titulo)}</h3><p>${esc(rd.texto)}</p>${rd.horario?`<p class="when">${esc(rd.horario)}</p>`:''}${rd.enlace?`<a class="btn" href="${esc(rd.enlace)}" target="_blank" rel="noopener">Escuchar el programa</a>`:''}</div>`;
+  if(rd.titulo){const tw=String(rd.titulo).split(' '),t1=esc(tw.slice(0,-2).join(' ')||rd.titulo),t2=tw.length>2?esc(tw.slice(-2).join(' ')):'';$('radio').innerHTML=`<div class="tx"><span class="air"><i></i>${esc(rd.etiqueta||'Radio')}</span><h3>${t1}${t2?`<b>${t2}</b>`:''}</h3><p>${esc(rd.texto)}</p>${rd.horario?`<p class="when">${esc(rd.horario)}</p>`:''}${rd.enlace?`<a class="btn" href="${esc(rd.enlace)}" target="_blank" rel="noopener">&#9654; Escuchar el programa</a>`:''}</div><div class="cv">${img(rd.imagen,rd.titulo,'Imagen del programa')}</div><div class="wv" aria-hidden="true">${Array.from({length:70},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;animation-duration:${.45+(i*53%60)/100}s"></i>`).join('')}</div>`}
   else $('radio').remove();
   if(u.titulo)$('last').innerHTML=`<div class="cv">${img(u.portada,u.titulo,'Portada')}</div><div><span class="lbl">Last release</span><h3>${esc(u.titulo)}</h3><p>${esc(u.subtitulo)}</p><a class="btn" href="${esc(u.enlace||'#')}" target="_blank" rel="noopener">Escuchar ahora</a>${u.spotify_tema?`<iframe src="${esc(emb(u.spotify_tema))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(u.titulo)} en Spotify"></iframe>`:''}</div>`;
   if(m.top_hits_playlist)$('player').innerHTML=`<iframe src="${esc(emb(m.top_hits_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Top Hits de Dany BPM en Spotify"></iframe>`;
