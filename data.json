@@ -232,5 +232,23 @@
       "evento": "Andorra",
       "lugar": "Próximamente"
     }
+  ],
+  "tour_fotos": [
+    {
+      "imagen": "images/tour-makineros-fabrik.webp",
+      "pie": "Makineros XXL · Fabrik, Madrid"
+    },
+    {
+      "imagen": "images/tour-ifema-1.webp",
+      "pie": "Oro Viejo · IFEMA, Madrid"
+    },
+    {
+      "imagen": "images/tour-fabrik.webp",
+      "pie": "Fabrik, Madrid"
+    },
+    {
+      "imagen": "images/tour-ifema-2.webp",
+      "pie": "Oro Viejo · IFEMA, Madrid"
+    }
   ]
 }

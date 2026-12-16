@@ -130,10 +130,17 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .gig .pl.tba{color:var(--mute);font-style:italic}
 .gigs.past .gig{opacity:.55}
 .nogig{color:var(--mute);padding:20px 0}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 40px}
+.gal figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:760px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:-20px;padding-right:20px}.gal figure{flex:0 0 78%;scroll-snap-align:start}}
 @media(max-width:700px){.gig{grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.gig .dt{grid-row:span 2;font-size:24px}.gig .pl{font-size:13px}}
 </style>
 <section id="tour"><div class="wrap">
   <div class="head"><h2>Tour</h2><a class="btn ghost" href="#contact">Booking</a></div>
+  <div class="gal" id="gal"></div>
   <div class="tabs" role="tablist"><button role="tab" id="tUp" aria-selected="true">Próximas</button><button role="tab" id="tPast" aria-selected="false">Pasadas</button></div>
   <div class="gigs" id="gigs"></div>
 </div></section>
@@ -330,6 +337,8 @@ function render(d){
   const news=d.noticias||[];
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
 
+  const tf=d.tour_fotos||[];
+  if(tf.length)$('gal').innerHTML=tf.map(f=>`<figure><img src="${esc(f.imagen)}" alt="${esc(f.pie||'Dany BPM en directo')}" loading="lazy">${f.pie?`<figcaption>${esc(f.pie)}</figcaption>`:''}</figure>`).join('');else $('gal').remove();
   const tour=[...(d.tour||[])].sort((x,y)=>String(x.fecha).localeCompare(String(y.fecha)));
   const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
   const up=tour.filter(t=>String(t.fecha)>=today), past=tour.filter(t=>String(t.fecha)<today).reverse();

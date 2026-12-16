@@ -57,6 +57,13 @@ content:
           - { name: texto, label: Texto corto, type: text }
           - { name: imagen, label: Imagen, type: image }
           - { name: enlace, label: Enlace (opcional), type: string }
+      - name: tour_fotos
+        label: TOUR (fotos en directo)
+        type: object
+        list: true
+        fields:
+          - { name: imagen, label: Foto, type: image }
+          - { name: pie, label: "Pie (evento · lugar)", type: string }
       - name: tour
         label: TOUR (fechas)
         type: object
