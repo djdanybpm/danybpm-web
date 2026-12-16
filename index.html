@@ -18,7 +18,7 @@ h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line
 h2{font-size:clamp(44px,8vw,96px)}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:96px 0;border-top:1px solid var(--line)}
+section{padding:96px 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--y);color:#000;font-weight:800;text-decoration:none;text-transform:uppercase;font-size:14px;letter-spacing:.02em;border:2px solid var(--y);transition:.2s}
 .btn:hover{background:transparent;color:var(--y)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{border-color:var(--y);color:var(--y)}
@@ -111,6 +111,17 @@ nav ul a:hover{color:var(--y)}
 </div></section>
 
 <style>
+.tape{position:relative;height:clamp(120px,13vw,190px);overflow:hidden;pointer-events:none}
+.tape .s{position:absolute;left:-6%;width:112%;top:50%;padding:12px 0;white-space:nowrap;overflow:hidden;font:clamp(20px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tape .a{background:var(--y);color:#000;transform:translateY(-50%) rotate(-3.5deg);z-index:2}
+.tape .b{background:#fff;color:#000;transform:translateY(-50%) rotate(3.5deg)}
+.tape .s>div{display:inline-block;animation:mq 34s linear infinite}
+.tape .b>div{animation-direction:reverse;animation-duration:40s}
+.tape.flip .a{transform:translateY(-50%) rotate(3.5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-3.5deg)}
+@media(max-width:760px){.tape .a{transform:translateY(-50%) rotate(-5deg)}.tape .b{transform:translateY(-50%) rotate(5deg)}.tape.flip .a{transform:translateY(-50%) rotate(5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-5deg)}}
+</style>
+<div class="tape" aria-hidden="true" data-t="0"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .card{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:.2s}
 a.card:hover{border-color:var(--y);transform:translateY(-4px)}
@@ -125,6 +136,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="news" id="newsList"></div>
 </div></section>
 
+<div class="tape flip" aria-hidden="true" data-t="1"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
 <style>
 .tabs{display:flex;gap:8px;margin-bottom:24px}
 .tabs button{min-height:44px;padding:0 20px;background:none;border:2px solid var(--line);color:var(--mute);font:800 14px Inter,sans-serif;text-transform:uppercase;cursor:pointer}
@@ -155,6 +167,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="gigs" id="gigs"></div>
 </div></section>
 
+<div class="tape" aria-hidden="true" data-t="2"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
 <style>
 #music{background:#0c0c0c}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
@@ -225,6 +238,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   </div>
 </div></section>
 
+<div class="tape flip" aria-hidden="true" data-t="3"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
 <style>
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .prod{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -273,6 +287,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   </div>
 </div></section>
 
+<div class="tape" aria-hidden="true" data-t="4"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
 <style>
 #kitsune{background:#0b0f1a;border:0;position:relative;overflow:hidden}
 #kitsune::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 85% 20%,rgba(232,67,46,.18),transparent 70%)}
@@ -330,6 +345,9 @@ $('menu').addEventListener('click',e=>{if(e.target.tagName==='A')$('menu').class
 
 function render(d){
   const a=d.artista||{};
+  const TAPES=[['Hard Dance','Makina','Jumpstyle','Remember'],['Tour 2026 · 2027','Booking open','info@danybpm.com'],['Last release','Top hits','Free downloads'],['Shop','El sueño de ser DJ','Sample packs'],['Kitsune Records','Envía tu demo','Hard sounds']];
+  document.querySelectorAll('.tape').forEach(t=>{const w=TAPES[+t.dataset.t]||TAPES[0];const line=w.map(x=>esc(x)+' &nbsp;///&nbsp; ').join('');const alt=[...w].reverse().map(x=>esc(x)+' &nbsp;★&nbsp; ').join('');t.querySelector('.a>div').innerHTML=line.repeat(8);t.querySelector('.b>div').innerHTML=alt.repeat(8)});
+
   if(a.logo)$('brand').innerHTML=`<img src="${esc(a.logo)}" alt="Dany BPM">`;
   if(a.lema)$('lema').textContent=a.lema;
   if(a.foto_portada)$('heroBg').innerHTML=`<img src="${esc(a.foto_portada)}" alt="Dany BPM">`;
