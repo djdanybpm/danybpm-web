@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dany BPM</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Web oficial de un DJ y productor de hard dance, makina y jumpstyle. Una sola página con biografía, noticias, música, tienda, contacto y sello discográfico. Estética oscura de festival, negro con amarillo intenso y tipografía condensada industrial. Tipo de web de artista o EPK musical.">
+<meta name="description" content="Dany BPM — DJ, productor y locutor de hard dance, makina y jumpstyle. Booking: info@danybpm.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--bg2:#121212;--ink:#f4f4f4;--mute:#a3a3a3;--y:#ffe500;--line:#262626}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;text-transform:uppercase}
+h2{font-size:clamp(44px,8vw,96px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--y);color:#000;font-weight:800;text-decoration:none;text-transform:uppercase;font-size:14px;letter-spacing:.02em;border:2px solid var(--y);transition:.2s}
+.btn:hover{background:transparent;color:var(--y)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{border-color:var(--y);color:var(--y)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.ph{background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#141414 14px 28px);display:grid;place-items:center;color:#555;font:600 12px Inter;text-align:center;padding:10px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+h2.rv{transform:translateX(-40px)}h2.rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav.on{background:rgba(7,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:28px Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}.brand b{color:var(--y);font-weight:400}
+.brand img{height:40px;display:block}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font:500 17px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35),0 0 22px rgba(255,229,0,.12);transition:color .2s,text-shadow .2s}
+nav ul a:hover{color:var(--y);text-shadow:0 0 12px rgba(255,229,0,.55)}
+.navw{max-width:none;padding:0 clamp(20px,3.2vw,56px)}
+.burger{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer}
+@media(max-width:860px){.burger{display:block}nav ul{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:#070707;border-bottom:1px solid var(--line);display:none}nav ul.open{display:flex}nav ul a{display:block;padding:16px 20px;font-size:22px}}
+</style>
+<nav id="nav"><div class="wrap navw">
+  <a class="brand" href="#top" id="brand">DANY <b>BPM</b></a>
+  <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+  <ul id="menu">
+    <li><a href="#bio">Bio</a></li><li><a href="#news">News</a></li><li><a href="#tour">Tour</a></li><li><a href="#music">Music</a></li>
+    <li><a href="#shop">Shop</a></li><li><a href="#contact">Contact</a></li><li><a href="#kitsune">Kitsune Records</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#0a0a0a;padding:100px 0 0}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 40% 55% at 72% 40%,rgba(255,229,0,.10),transparent 70%)}
+.hero-bg img{position:absolute;right:max(0px,calc(50% - 640px));bottom:0;height:min(94%,980px);max-width:62%;object-fit:cover;object-position:top;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 30%);mask-composite:intersect}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0a0a 2%,transparent 30%),linear-gradient(90deg,#0a0a0a 8%,transparent 45%)}
+.hero-bg img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1}to{scale:1.06}}
+.hero .tag,.hero h1,.hero .cta{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hero h1{animation-delay:.15s}.hero .cta{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.hero .logo{width:min(640px,88vw);display:block;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eq{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;align-items:end;height:18%;opacity:.35;justify-content:space-between;padding:0 4px}
+@media(max-width:760px){.hero{align-items:end}.hero-bg img{left:50%;right:auto;transform:translateX(-50%);top:56px;bottom:auto;width:auto;height:72%;max-width:none;-webkit-mask:linear-gradient(0deg,transparent 0,#000 28%);mask:linear-gradient(0deg,transparent 0,#000 28%)}.hero-bg::after{background:linear-gradient(0deg,#0a0a0a 30%,rgba(10,10,10,.6) 45%,transparent 62%)}}
+.eq i{flex:1;max-width:22px;background:var(--y);animation:eq 1s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.hero .wrap{position:relative;width:100%;padding-bottom:56px}
+.hero p.tag{font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;font-size:clamp(14px,1.6vw,18px)}
+.hero h1{font-size:clamp(84px,20vw,280px);line-height:.86;letter-spacing:-.01em}
+.hero h1 span{color:var(--y)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.marq{background:var(--y);color:#000;overflow:hidden;white-space:nowrap;font:clamp(22px,3vw,34px) Anton,Impact,sans-serif;text-transform:uppercase;padding:10px 0;position:relative}
+.marq div{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<style>
+/* ---- Intro: foco + botón CDJ + modo fiesta ---- */
+.spot{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle clamp(180px,22vw,320px) at var(--mx,70%) var(--my,40%),transparent 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.78) 100%);transition:opacity .8s}
+.hero.on .spot{opacity:0}
+.hero-bg img{transition:filter .6s}
+.hero:not(.on) .hero-bg img{filter:brightness(.8) saturate(.9)}
+.hero.on .hero-bg img{filter:brightness(1.12) contrast(1.05)}
+.lasers{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;overflow:hidden}
+.hero.on .lasers{opacity:1}
+.lasers i{position:absolute;top:-10%;left:var(--x);width:3px;height:130%;transform-origin:top center;background:linear-gradient(180deg,var(--c),transparent 85%);box-shadow:0 0 14px var(--c),0 0 30px var(--c);opacity:.75;animation:sweep var(--d) ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+.flash{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.55),rgba(255,229,0,.18) 45%,transparent 75%);opacity:0}
+.flash.go{animation:fl .32s ease-out}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.hero .logo{transform-origin:left center}.hero .logo.beat{animation:lb .3s ease-out}
+@keyframes lb{0%{transform:scale(1.07)}100%{transform:scale(1)}}
+.hero-bg img.beat{animation:pb .3s ease-out}
+@keyframes pb{0%{transform:translateX(var(--tx,0)) scale(1.035)}100%{transform:translateX(var(--tx,0)) scale(1)}}
+.hero.on .eq{opacity:.85}
+.hero.on .eq i{animation-duration:.4s!important}
+.cdj{display:flex;align-items:center;gap:16px;margin-top:22px}
+.cdj small{font:600 11px Inter,sans-serif;letter-spacing:.14em;color:#cfcfcf;text-transform:uppercase;display:block;text-align:center;margin-bottom:6px}
+.pp{position:relative;width:clamp(78px,7vw,100px);height:clamp(78px,7vw,100px);border-radius:50%;border:0;cursor:pointer;padding:0;background:conic-gradient(from 30deg,#111,#3a3a3a 8%,#0d0d0d 20%,#2b2b2b 35%,#0c0c0c 50%,#363636 62%,#0d0d0d 75%,#2a2a2a 88%,#111);box-shadow:0 0 0 5px #39f0a0,0 0 18px 4px rgba(57,240,160,.7),0 0 40px 8px rgba(57,240,160,.35),inset 0 0 12px rgba(0,0,0,.8);animation:invite 1.6s ease-in-out infinite;transition:transform .1s}
+.pp:active{transform:scale(.95)}
+.pp span{position:absolute;inset:0;display:grid;place-items:center;color:#eaeaea;font:800 18px Inter,sans-serif;letter-spacing:-1px}
+.hero.on .pp{animation:none;box-shadow:0 0 0 5px #39f0a0,0 0 26px 8px rgba(57,240,160,.85),0 0 60px 14px rgba(57,240,160,.4),inset 0 0 12px rgba(0,0,0,.8)}
+@keyframes invite{50%{box-shadow:0 0 0 5px #39f0a0,0 0 6px 1px rgba(57,240,160,.4),0 0 14px 3px rgba(57,240,160,.15),inset 0 0 12px rgba(0,0,0,.8)}}
+.hint{font:700 13px Inter,sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:.06em;animation:nudge 1.2s ease-in-out infinite}
+.hero.on .hint{visibility:hidden}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+.hero .wrap{z-index:3}
+@media(max-width:760px){.hero-bg img{--tx:-50%}}
+@media (prefers-reduced-motion:reduce){.lasers,.flash{display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="lasers" aria-hidden="true" id="lasers"></div>
+  <div class="flash" aria-hidden="true" id="flash"></div>
+  <div class="eq" aria-hidden="true" id="eq"></div>
+  <div class="wrap navw">
+    <p class="tag" id="lema">Hard Dance · Makina · Jumpstyle</p>
+    <h1 id="h1"><span class="sr">Dany BPM</span><img class="logo" id="heroLogo" src="images/logo-dany-bpm.webp" alt=""></h1>
+    <div class="cta"><a class="btn" href="#music">Escuchar</a><a class="btn ghost" href="#contact">Booking</a></div>
+    <div class="cdj"><div><small>Play / Pause</small><button class="pp" id="pp" aria-label="Play: enciende la fiesta" aria-pressed="false"><span id="ppi">&#9654;&#8201;&#10074;&#10074;</span></button></div><span class="hint">&larr; Dale al play</span></div>
+  </div>
+</header>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.bio .pic{margin-top:28px;aspect-ratio:3/4;overflow:hidden;border-bottom:6px solid var(--y)}
+.bio .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.bio h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--y);margin:16px 0 0}
+.bio .txt p{margin:0 0 18px;color:#d6d6d6;font-size:17px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px;border-top:2px solid var(--y)}
+.stats div{padding:22px 16px 0 0}
+.stats b{display:block;font:clamp(40px,6vw,76px)/1 Anton,Impact,sans-serif;color:var(--y)}
+.stats span{color:var(--mute);font-size:14px;font-weight:600}
+@media(max-width:760px){.bio{grid-template-columns:1fr;gap:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="bio"><div class="wrap">
+  <div class="bio">
+    <div><h2>Bio</h2><h3 id="bioTit"></h3><div class="pic" id="bioPic" hidden></div></div>
+    <div class="txt" id="bioTxt"></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<style>
+.tape{position:relative;height:clamp(120px,13vw,190px);overflow:hidden;pointer-events:none}
+.tape .s{position:absolute;left:-6%;width:112%;top:50%;padding:12px 0;white-space:nowrap;overflow:hidden;font:clamp(20px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tape .a{background:var(--y);color:#000;transform:translateY(-50%) rotate(-3.5deg);z-index:2}
+.tape .b{background:#fff;color:#000;transform:translateY(-50%) rotate(3.5deg)}
+.tape .s>div{display:inline-flex;align-items:center;gap:clamp(40px,5vw,80px);padding-right:clamp(40px,5vw,80px);animation:mq 34s linear infinite}
+.tape .s img{height:clamp(26px,3vw,40px);width:auto;display:block;flex:none}
+.tape .s{padding:14px 0}
+.tape.tkit{background:linear-gradient(180deg,var(--y) 0 50%,#0b0f1a 50%)}
+.tape.tkit .a{background:#0b0f1a;border-top:2px solid #e8432e;border-bottom:2px solid #e8432e}.tape.tkit .b{background:#e8432e}
+.tape .b>div{animation-direction:reverse;animation-duration:40s}
+.tape.flip .a{transform:translateY(-50%) rotate(3.5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-3.5deg)}
+@media(max-width:760px){.tape .a{transform:translateY(-50%) rotate(-5deg)}.tape .b{transform:translateY(-50%) rotate(5deg)}.tape.flip .a{transform:translateY(-50%) rotate(5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-5deg)}}
+</style>
+<div class="tape" aria-hidden="true" data-t="0"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:.2s}
+a.card:hover{border-color:var(--y);transform:translateY(-4px)}
+.card .img{aspect-ratio:16/10;overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:20px}
+.card time{color:var(--y);font-weight:800;font-size:13px;text-transform:uppercase}
+.card h3{font-size:26px;margin:8px 0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="news"><div class="wrap">
+  <div class="head"><h2>News</h2></div>
+  <div class="news" id="newsList"></div>
+</div></section>
+
+<div class="tape flip" aria-hidden="true" data-t="1"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{min-height:44px;padding:0 20px;background:none;border:2px solid var(--line);color:var(--mute);font:800 14px Inter,sans-serif;text-transform:uppercase;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--y);color:#000;background:var(--y)}
+.gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.7fr);gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.gig:first-child{border-top:1px solid var(--line)}
+.gig .dt{font:28px/1 Anton,Impact,sans-serif;color:var(--y);text-transform:uppercase}
+.gig .dt small{display:block;font:700 12px Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.gig .ev{font:clamp(20px,2.4vw,28px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.gig .pl{color:#d6d6d6;font-weight:600;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
+.gig .pl.tba{color:var(--mute);font-style:italic}
+.gigs.past .gig{opacity:.55}
+.nogig{color:var(--mute);padding:20px 0}
+.gal{overflow:hidden;margin:0 -20px 40px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal .tr{display:flex;gap:12px;width:max-content;animation:gal 40s linear infinite}
+.gal:hover .tr{animation-play-state:paused}
+.gal figure{margin:0;width:220px;aspect-ratio:4/3;overflow:hidden;background:#111;flex:none;filter:grayscale(.35);transition:filter .3s,transform .3s}
+.gal figure:hover{filter:none;transform:translateY(-4px)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes gal{to{transform:translateX(-50%)}}
+@media(max-width:760px){.gal figure{width:160px}}
+@media(max-width:700px){.gig{grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.gig .dt{grid-row:span 2;font-size:24px}.gig .pl{font-size:13px}}
+</style>
+<section id="tour"><div class="wrap">
+  <div class="head"><h2>Tour</h2><a class="btn ghost" href="#contact">Booking</a></div>
+  <div class="gal" id="gal"></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tUp" aria-selected="true">Próximas</button><button role="tab" id="tPast" aria-selected="false">Pasadas</button></div>
+  <div class="gigs" id="gigs"></div>
+</div></section>
+
+<div class="tape" aria-hidden="true" data-t="2"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
+#music{background:#0c0c0c}
+.last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
+.radio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:110px}
+.radio .cv{aspect-ratio:1;overflow:hidden;order:2;box-shadow:0 30px 80px rgba(126,211,33,.18)}
+.radio .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.radio .lbl{display:inline-block;background:#7ed321;color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.radio h3{font-size:clamp(52px,7.5vw,104px);margin:18px 0 14px}
+.radio p{color:#d6d6d6;font-size:19px;margin:0 0 6px}
+.radio .when{color:#7ed321;font-weight:800;font-size:17px;text-transform:uppercase;margin:0 0 28px}
+@media(max-width:760px){.radio{grid-template-columns:1fr;gap:24px;margin-bottom:72px}.radio .cv{order:0}}
+.last .cv{aspect-ratio:1;overflow:hidden;box-shadow:0 30px 80px rgba(255,229,0,.12)}
+.last .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.last .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.last h3{font-size:clamp(52px,8vw,110px);margin:18px 0 6px}
+.last p{color:var(--mute);font-weight:600;margin:0 0 26px}
+.last iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:24px}
+.hits h3{font-size:clamp(40px,6vw,72px);margin-bottom:24px}
+.player{border:1px solid var(--line);background:#000}
+.player iframe{display:block;width:100%;height:560px;border:0}
+.plat{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.vids{margin-top:110px;display:grid;gap:96px}
+.clip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.vbox{position:relative;aspect-ratio:4/3;background:#000;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.vbox.on{aspect-ratio:16/9;cursor:auto}
+.vbox img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.vbox:hover img{transform:scale(1.03)}
+.vbox .pl{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6);transition:.2s}
+.vbox:hover .pl{transform:scale(1.1)}
+.vbox .pl::after{content:"";border-left:28px solid #000;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.vbox iframe,.ses iframe{width:100%;height:100%;border:0;display:block}
+.clip h3{font-size:clamp(44px,6vw,84px);margin:18px 0 6px}
+.clip p{color:var(--mute);font-weight:600;margin:0 0 26px}
+.ses h3{font-size:clamp(40px,6vw,72px);margin-bottom:24px}
+.ses .fr{aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.dls h3{font-size:clamp(40px,6vw,72px);margin-bottom:8px}
+.dls>p{color:var(--mute);margin:0 0 28px}
+.dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dl{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.dl img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.dl .b{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.dl h4{font:22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.dl small{color:var(--mute);font-weight:600}
+.dl .btn{justify-content:center;margin-top:auto}
+@media(max-width:900px){.dlg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .card{background:#111;border:2px solid var(--y);max-width:460px;width:100%;padding:32px;text-align:center;position:relative}
+.modal h3{font-size:44px;margin:0 0 8px;color:var(--y)}
+.modal p{color:#d6d6d6;margin:0 0 22px}
+.modal .soc2{display:grid;gap:10px}
+.modal .soc2 a{justify-content:center}
+.modal .x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+@media(max-width:760px){.last{grid-template-columns:1fr;gap:24px}.player iframe{height:480px}.clip{grid-template-columns:1fr;gap:24px}.vids{margin-top:72px;gap:72px}}
+</style>
+<section id="music"><div class="wrap">
+  <div class="head"><h2>Music</h2></div>
+  <div class="radio" id="radio"></div>
+  <div class="last" id="last"></div>
+  <div class="hits"><h3>Top Hits</h3>
+    <div class="player" id="player"></div>
+    <div class="plat" id="plat"></div>
+  </div>
+  <div class="vids">
+    <div class="clip" id="clip"></div>
+    <div class="ses" id="ses"></div>
+    <div class="dls" id="descargas"></div>
+  </div>
+</div></section>
+
+<div class="tape flip" aria-hidden="true" data-t="3"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.prod{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.prod .img{aspect-ratio:1}.prod .img img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-size:26px}
+.prod p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prod .price{font:30px Anton,Impact,sans-serif;color:var(--y)}
+.soon{border:2px dashed #333;padding:28px;text-align:center;font:clamp(22px,3vw,32px) Anton,Impact,sans-serif;text-transform:uppercase;color:var(--mute)}
+.soon b{color:var(--y);font-weight:400}
+.book{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;background:var(--bg2);border:1px solid var(--line);padding:40px;margin-bottom:48px}
+.book .cv{box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.book .cv img{width:100%;display:block}
+.book .lbl{display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.book h3{font-size:clamp(44px,6vw,80px);margin:18px 0 12px}
+.book p{color:#d6d6d6;font-size:18px;max-width:46ch;margin:0 0 28px}
+@media(max-width:760px){.book{grid-template-columns:1fr;gap:28px;padding:24px}.book .cv{max-width:240px}}
+</style>
+<section id="shop"><div class="wrap">
+  <div class="head"><h2>Shop</h2></div>
+  <div class="book" id="book" hidden></div>
+  <div class="shop" id="shopList"></div>
+</div></section>
+
+<style>
+#contact{background:var(--y);color:#000;border:0}
+#contact h2{font-size:clamp(56px,11vw,150px)}
+.ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+.mail{font:clamp(26px,4.4vw,58px)/1.05 Anton,Impact,sans-serif;text-decoration:none;word-break:break-all;display:block;margin-top:18px}
+.mail:hover{text-decoration:underline}
+#contact .btn{background:#000;color:var(--y);border-color:#000}#contact .btn:hover{background:transparent;color:#000}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid #000;font-weight:800;text-decoration:none;font-size:14px;text-transform:uppercase}
+.soc a:hover{background:#000;color:var(--y)}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="ct">
+    <div>
+      <h2>Booking &amp; Contact</h2>
+      <a class="mail" id="mail" href="mailto:info@danybpm.com">info@danybpm.com</a>
+      <div style="margin-top:24px"><a class="btn" id="press" href="#">Descargar press kit</a></div>
+    </div>
+    <div class="soc" id="soc"></div>
+  </div>
+</div></section>
+
+<div class="tape tkit" aria-hidden="true" data-t="4"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<style>
+#kitsune{background:#0b0f1a;border:0;position:relative;overflow:hidden}
+#kitsune::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 85% 20%,rgba(232,67,46,.18),transparent 70%)}
+#kitsune .wrap{position:relative}
+#kitsune h2 span{color:#e8432e}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.kit p{color:#d6d6d6;font-size:17px;max-width:60ch;margin:20px 0 26px}
+.kit .klogo{width:min(300px,70%);display:block;margin-bottom:8px}
+.cat{display:flex;flex-direction:column;border-top:1px solid #25304a}
+.cat a,.cat div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #25304a;text-decoration:none}
+.cat .c{width:64px;height:64px;background:linear-gradient(135deg,#e8432e,#0f2a4d);overflow:hidden}.cat .c img{width:100%;height:100%;object-fit:cover}
+.cat h3{font-size:22px}.cat small{color:var(--mute);font-weight:600}
+.cat .go{color:#e8432e;font-weight:800;font-size:13px;text-transform:uppercase}
+#kitsune .btn{background:#e8432e;border-color:#e8432e;color:#000}#kitsune .btn:hover{background:transparent;color:#e8432e}
+.kmail{margin:14px 0 0!important;color:var(--mute)!important;font-size:15px!important}
+.relh{font-size:clamp(40px,6vw,72px);margin-bottom:20px}
+.sq{aspect-ratio:1;border:1px solid #25304a;background:#000;border-radius:12px;overflow:hidden}
+.sq iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.kit{grid-template-columns:1fr;gap:24px}}
+</style>
+<section id="kitsune"><div class="wrap">
+  <div class="kit">
+    <div>
+      <img class="klogo" id="klogo" alt="Kitsune Records" hidden>
+      <h2 id="kTit">Kitsune <span>Records</span></h2>
+      <p id="kTxt"></p>
+      <a class="btn" id="kDemo" href="#">Envía tu demo</a>
+      <p class="kmail" id="kMail"></p>
+    </div>
+    <div class="rel2"><h3 class="relh">Releases</h3><div class="sq" id="kpl"></div></div>
+  </div>
+</div></section>
+
+<style>
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--y)}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><button class="x" id="mx" aria-label="Cerrar">×</button><h3 id="mt">¡Disfrútalo!</h3><p>Tu descarga ya ha empezado. Si te mola, sígueme para no perderte las próximas.</p><div class="soc2" id="msoc"></div></div></div>
+<footer><div class="wrap"><span>© <span id="yr"></span> Dany BPM · Barcelona</span><a href="#top">Volver arriba ↑</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(src,alt,label)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<div class="ph" style="width:100%;height:100%">${esc(label||'Sube una imagen')}</div>`;
+const fmt=d=>{const [y,m,dd]=String(d).split('-').map(Number);if(!y)return esc(d);return new Date(y,m-1,dd||1).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})};
+const link=(href,inner,cls)=>href?`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="${cls}">${inner}</div>`;
+
+$('yr').textContent=new Date().getFullYear();
+$('eq').innerHTML=Array.from({length:48},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;animation-duration:${.5+(i*53%60)/100}s"></i>`).join('');
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+$('burger').addEventListener('click',()=>$('menu').classList.toggle('open'));
+$('menu').addEventListener('click',e=>{if(e.target.tagName==='A')$('menu').classList.remove('open')});
+
+function render(d){
+  const a=d.artista||{};
+  document.querySelectorAll('.tape').forEach(t=>{const k=t.classList.contains('tkit');const fa=k?'images/kitsune-wordmark.webp':'images/logo-dany-bpm-negro.webp',fb=k?'images/kitsune-wordmark-negro.webp':'images/logo-dany-bpm-negro.webp';const run=f=>`<img src="${f}" alt="">`.repeat(14);t.querySelector('.a>div').innerHTML=run(fa);t.querySelector('.b>div').innerHTML=run(fb)});
+
+  if(a.logo)$('brand').innerHTML=`<img src="${esc(a.logo)}" alt="Dany BPM">`;
+  if(a.lema)$('lema').textContent=a.lema;
+  if(a.foto_portada)$('heroBg').innerHTML=`<img src="${esc(a.foto_portada)}" alt="Dany BPM">`;
+  if(a.logo)$('heroLogo').src=a.logo;
+  const words=(a.lema||'Hard Dance · Makina · Jumpstyle').split('·').map(s=>s.trim());
+  const band=[...words,'Booking open','Kitsune Records'].map(w=>esc(w)+' &nbsp;///&nbsp; ').join('');
+  $('marq').innerHTML=band.repeat(6);
+
+  const b=d.bio||{};
+  $('bioTit').textContent=b.titular||'';
+  if(b.foto){$('bioPic').innerHTML=img(b.foto,'Dany BPM');$('bioPic').hidden=false}
+  $('bioTxt').innerHTML=String(b.texto||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
+  $('stats').innerHTML=(b.cifras||[]).map(c=>`<div><b>${esc(c.numero)}</b><span>${esc(c.texto)}</span></div>`).join('');
+
+  const news=d.noticias||[];
+  $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
+
+  const tf=d.tour_fotos||[];
+  if(tf.length){const one=tf.map(f=>`<figure><img src="${esc(f.imagen)}" alt="${esc(f.pie||'Dany BPM en directo')}" loading="lazy"></figure>`).join('');let set=one;while(set.split('<figure>').length-1<10)set+=one;$('gal').innerHTML=`<div class="tr">${set}${set}</div>`}else $('gal').remove();
+  const tour=[...(d.tour||[])].sort((x,y)=>String(x.fecha).localeCompare(String(y.fecha)));
+  const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  const up=tour.filter(t=>String(t.fecha)>=today), past=tour.filter(t=>String(t.fecha)<today).reverse();
+  const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],W=['dom','lun','mar','mié','jue','vie','sáb'];
+  const gig=t=>{const [y,m,dd]=String(t.fecha).split('-').map(Number);const dt=new Date(y,m-1,dd);const tba=/pr[oó]x/i.test(t.lugar||'');return `<div class="gig"><div class="dt">${dd} ${M[m-1]}<small>${W[dt.getDay()]} · ${y}</small></div><div class="ev">${esc(t.evento)}</div><div class="pl${tba?' tba':''}">${esc(t.lugar)}</div></div>`};
+  const showGigs=p=>{$('gigs').className='gigs'+(p?' past':'');const L=p?past:up;$('gigs').innerHTML=L.length?L.map(gig).join(''):`<p class="nogig">${p?'Aún no hay fechas pasadas.':'Nuevas fechas muy pronto.'}</p>`;$('tUp').setAttribute('aria-selected',!p);$('tPast').setAttribute('aria-selected',p)};
+  $('tUp').onclick=()=>showGigs(false);$('tPast').onclick=()=>showGigs(true);showGigs(false);
+  if(!past.length)$('tPast').hidden=true;
+
+  const m=d.musica||{}, u=m.ultimo||{};
+  const emb=s=>String(s||'').replace('open.spotify.com/','open.spotify.com/embed/').replace('/embed/embed/','/embed/').split('?')[0];
+  const rd=m.radio||{};
+  if(rd.titulo)$('radio').innerHTML=`<div class="cv">${img(rd.imagen,rd.titulo,'Imagen del programa')}</div><div><span class="lbl">${esc(rd.etiqueta||'Radio')}</span><h3>${esc(rd.titulo)}</h3><p>${esc(rd.texto)}</p>${rd.horario?`<p class="when">${esc(rd.horario)}</p>`:''}${rd.enlace?`<a class="btn" href="${esc(rd.enlace)}" target="_blank" rel="noopener">Escuchar el programa</a>`:''}</div>`;
+  else $('radio').remove();
+  if(u.titulo)$('last').innerHTML=`<div class="cv">${img(u.portada,u.titulo,'Portada')}</div><div><span class="lbl">Last release</span><h3>${esc(u.titulo)}</h3><p>${esc(u.subtitulo)}</p><a class="btn" href="${esc(u.enlace||'#')}" target="_blank" rel="noopener">Escuchar ahora</a>${u.spotify_tema?`<iframe src="${esc(emb(u.spotify_tema))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(u.titulo)} en Spotify"></iframe>`:''}</div>`;
+  if(m.top_hits_playlist)$('player').innerHTML=`<iframe src="${esc(emb(m.top_hits_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Top Hits de Dany BPM en Spotify"></iframe>`;
+  const ytId=s=>{const m=String(s||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
+  const ytList=s=>{const m=String(s||'').match(/list=([\w-]+)/);return m?m[1]:''};
+  const v=m.videoclip||{}, vid=ytId(v.youtube);
+  if(vid){
+    $('clip').innerHTML=`<button class="vbox" id="vbox" aria-label="Reproducir ${esc(v.titulo)}">${v.miniatura?`<img src="${esc(v.miniatura)}" alt="${esc(v.titulo)}" loading="lazy">`:`<img src="https://i.ytimg.com/vi/${vid}/maxresdefault.jpg" alt="${esc(v.titulo)}" loading="lazy">`}<span class="pl"></span></button><div><span class="lbl" style="display:inline-block;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em">Videoclip</span><h3>${esc(v.titulo)}</h3><p>${esc(v.artistas)}</p><a class="btn ghost" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Ver en YouTube</a></div>`;
+    $('vbox').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.titulo)}"></iframe>`});
+  }
+  const lid=ytList(m.sesiones_playlist);
+  if(lid)$('ses').innerHTML=`<h3>Sesiones en directo</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${lid}&rel=0" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Sesiones en directo de Dany BPM"></iframe></div><div class="plat"><a class="btn ghost" href="https://www.youtube.com/playlist?list=${lid}" target="_blank" rel="noopener">Ver todas en YouTube</a></div>`;
+  $('plat').innerHTML=(d.redes||[]).filter(r=>/spotify|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join('');
+
+  const lb=d.libro||{};
+  if(lb.titulo){$('book').hidden=false;$('book').innerHTML=`<div class="cv">${img(lb.portada,lb.titulo,'Portada del libro')}</div><div><span class="lbl">Libro</span><h3>${esc(lb.titulo)}</h3><p>${esc(lb.texto)}</p>${lb.enlace?`<a class="btn" href="${esc(lb.enlace)}" target="_blank" rel="noopener">Comprar</a>`:''}</div>`}
+  const dls=m.descargas||[];
+  if(dls.length){
+    $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small><a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a></div></div>`).join('')}</div>`;
+    $('msoc').innerHTML=(d.redes||[]).filter(r=>/spotify|instagram|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn${/spotify/i.test(r.nombre)?'':' ghost'}" href="${esc(r.url)}" target="_blank" rel="noopener">Sígueme en ${esc(r.nombre)}</a>`).join('');
+    $('descargas').addEventListener('click',e=>{if(e.target.closest('.dlb'))setTimeout(()=>{$('modal').hidden=false;$('mx').focus()},400)});
+    const close=()=>{$('modal').hidden=true};
+    $('mx').addEventListener('click',close);
+    $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  }
+  if(!(d.tienda||[]).length){$('shopList').outerHTML=d.tienda_proximamente?`<div class="soon" id="shopList"><b>${esc(d.tienda_proximamente.split(':')[0])}</b>${d.tienda_proximamente.includes(':')?': '+esc(d.tienda_proximamente.split(':').slice(1).join(':')):''}</div>`:'<div id="shopList"></div>'}
+  else $('shopList').innerHTML=(d.tienda||[]).map(p=>`<div class="prod"><div class="img">${img(p.imagen,p.nombre,'Imagen del producto')}</div><div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="row"><span class="price">${esc(p.precio)}</span>${p.enlace?`<a class="btn" href="${esc(p.enlace)}" target="_blank" rel="noopener">Comprar</a>`:`<a class="btn ghost" href="mailto:${esc(a.email_booking)}">Pedir</a>`}</div></div></div>`).join('');
+
+  const mail=a.email_booking||'';
+  $('mail').textContent=mail;$('mail').href='mailto:'+mail;
+  if(a.presskit)$('press').href=a.presskit;else $('press').hidden=true;
+  $('press').target='_blank';
+  $('soc').innerHTML=(d.redes||[]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join('');
+
+  const k=d.kitsune||{};
+  if(k.logo){$('klogo').src=k.logo;$('klogo').hidden=false;$('kTit').className='sr'}
+  $('kTxt').textContent=k.texto||'';
+  $('kDemo').href='mailto:'+(k.email_demos||mail)+'?subject=Demo%20Kitsune%20Records';
+  $('kMail').textContent=(k.email_demos||mail);
+  if(k.releases_playlist)$('kpl').innerHTML=`<iframe src="${esc(emb(k.releases_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Releases de Kitsune Records en Spotify"></iframe>`;
+}
+
+const reveal=()=>{const els=document.querySelectorAll('section h2, .card, .gig, .radio, .last, .clip, .ses, .dls, .dl, .book, .prod, .stats div, .bio .pic, .kit > div, .rel2');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.9)return;el.classList.add('rv');el.style.transitionDelay=(el.matches('.card,.gig,.dl,.stats div')?(i%4)*80:0)+'ms';io.observe(el)})};
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);reveal();const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
+}
+</script>
+
+<script>
+{
+const hero=document.querySelector('.hero'), pp=document.getElementById('pp');
+const lz=document.getElementById('lasers');
+const cols=['#ffe500','#ffffff','#39f0ff','#ffe500','#ff3db8','#ffffff','#ffe500'];
+lz.innerHTML=cols.map((c,i)=>`<i style="--x:${8+i*14}%;--c:${c};--a:${18+i*4}deg;--d:${1.6+i*.35}s"></i>`).join('');
+// foco que sigue al ratón
+const setSpot=(x,y)=>{hero.style.setProperty('--mx',x+'px');hero.style.setProperty('--my',y+'px')};
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();setSpot(e.clientX-r.left,e.clientY-r.top)});
+let auto=matchMedia('(hover:none)').matches, t0=performance.now();
+const wander=t=>{if(auto&&!hero.classList.contains('on')){const r=hero.getBoundingClientRect();setSpot(r.width*(.5+.32*Math.sin(t/1400)),r.height*(.32+.08*Math.sin(t/900)))}requestAnimationFrame(wander)};
+requestAnimationFrame(wander);
+// sonido: audio propio si existe; si no, ritmo hard dance sintetizado (150 BPM)
+let ctx,master,timer,next=0,step=0,playing=false,audioEl=null;
+const BPM=150, SPB=60/BPM;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flash=document.getElementById('flash');
+const pulse=()=>{if(reduce)return;flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');document.querySelectorAll('.hero .logo,.hero-bg img').forEach(el=>{el.classList.remove('beat');void el.offsetWidth;el.classList.add('beat')})};
+function kick(t){const o=ctx.createOscillator(),g=ctx.createGain(),ws=ctx.createWaveShaper();const k=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;k[i]=Math.tanh(x*6)}ws.curve=k;o.type='sine';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);o.frequency.setValueAtTime(48,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);o.connect(ws);ws.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+let nb;function noise(){if(nb)return nb;nb=ctx.createBuffer(1,ctx.sampleRate*.3,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb}
+function hat(t,open){const s=ctx.createBufferSource();s.buffer=noise();const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=8000;const g=ctx.createGain();g.gain.setValueAtTime(open?.22:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(open?.16:.05));s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.2)}
+function clap(t){const s=ctx.createBufferSource();s.buffer=noise();const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;const g=ctx.createGain();g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.2)}
+const lead=[0,0,7,0,10,0,7,5];
+function stab(t,n){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();const fr=220*Math.pow(2,n/12);o.type=o2.type='sawtooth';o.frequency.value=fr;o2.frequency.value=fr*1.01;f.type='lowpass';f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(600,t+.18);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(f);o2.connect(f);f.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+.22);o2.stop(t+.22)}
+function sched(){while(next<ctx.currentTime+.12){const t=next,s=step%16;if(s%4===0){kick(t);setTimeout(pulse,Math.max(0,(t-ctx.currentTime)*1000))}if(s%4===2)hat(t,true);else hat(t,false);if(s===4||s===12)clap(t);if(step>=32&&s%2===0)stab(t,lead[(s/2)%8]);next+=SPB/4;step++}}
+function startSynth(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination);next=ctx.currentTime+.05;step=0;timer=setInterval(sched,25)}
+function stopSynth(){clearInterval(timer);if(master){master.gain.setTargetAtTime(0,ctx.currentTime,.05)}}
+let beatT;
+async function play(){hero.classList.add('on');pp.setAttribute('aria-pressed','true');document.getElementById('ppi').innerHTML='&#10074;&#10074;';playing=true;
+ const src=window.__introAudio;
+ if(src){try{audioEl=audioEl||new Audio(src);audioEl.currentTime=0;await audioEl.play();beatT=setInterval(pulse,SPB*1000);audioEl.onended=stop;return}catch(e){}}
+ try{startSynth()}catch(e){beatT=setInterval(pulse,SPB*1000)}}
+function stop(){hero.classList.remove('on');pp.setAttribute('aria-pressed','false');document.getElementById('ppi').innerHTML='&#9654;&#8201;&#10074;&#10074;';playing=false;stopSynth();clearInterval(beatT);if(audioEl)audioEl.pause()}
+pp.addEventListener('click',()=>playing?stop():play());
+}
+</script>
+</body>
+</html>
