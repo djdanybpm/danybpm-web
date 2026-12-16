@@ -25,7 +25,11 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:48px}
 .ph{background:repeating-linear-gradient(135deg,#1a1a1a 0 14px,#141414 14px 28px);display:grid;place-items:center;color:#555;font:600 12px Inter;text-align:center;padding:10px}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+h2.rv{transform:translateX(-40px)}h2.rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -56,6 +60,10 @@ nav ul a:hover{color:var(--y)}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 40% 55% at 72% 40%,rgba(255,229,0,.10),transparent 70%)}
 .hero-bg img{position:absolute;right:max(0px,calc(50% - 640px));bottom:0;height:min(94%,980px);max-width:62%;object-fit:cover;object-position:top;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 30%);mask-composite:intersect}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0a0a 2%,transparent 30%),linear-gradient(90deg,#0a0a0a 8%,transparent 45%)}
+.hero-bg img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1}to{scale:1.06}}
+.hero .tag,.hero h1,.hero .cta{animation:up 1s cubic-bezier(.2,.7,.2,1) both}.hero h1{animation-delay:.15s}.hero .cta{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
 .hero .logo{width:min(640px,88vw);display:block;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .eq{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;align-items:end;height:18%;opacity:.35;justify-content:space-between;padding:0 4px}
@@ -130,12 +138,14 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .gig .pl.tba{color:var(--mute);font-style:italic}
 .gigs.past .gig{opacity:.55}
 .nogig{color:var(--mute);padding:20px 0}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 40px}
-.gal figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
-.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}
-@media(max-width:760px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:-20px;padding-right:20px}.gal figure{flex:0 0 78%;scroll-snap-align:start}}
+.gal{overflow:hidden;margin:0 -20px 40px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal .tr{display:flex;gap:12px;width:max-content;animation:gal 40s linear infinite}
+.gal:hover .tr{animation-play-state:paused}
+.gal figure{margin:0;width:220px;aspect-ratio:4/3;overflow:hidden;background:#111;flex:none;filter:grayscale(.35);transition:filter .3s,transform .3s}
+.gal figure:hover{filter:none;transform:translateY(-4px)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes gal{to{transform:translateX(-50%)}}
+@media(max-width:760px){.gal figure{width:160px}}
 @media(max-width:700px){.gig{grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.gig .dt{grid-row:span 2;font-size:24px}.gig .pl{font-size:13px}}
 </style>
 <section id="tour"><div class="wrap">
@@ -338,7 +348,7 @@ function render(d){
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
 
   const tf=d.tour_fotos||[];
-  if(tf.length)$('gal').innerHTML=tf.map(f=>`<figure><img src="${esc(f.imagen)}" alt="${esc(f.pie||'Dany BPM en directo')}" loading="lazy">${f.pie?`<figcaption>${esc(f.pie)}</figcaption>`:''}</figure>`).join('');else $('gal').remove();
+  if(tf.length){const one=tf.map(f=>`<figure><img src="${esc(f.imagen)}" alt="${esc(f.pie||'Dany BPM en directo')}" loading="lazy"></figure>`).join('');let set=one;while(set.split('<figure>').length-1<10)set+=one;$('gal').innerHTML=`<div class="tr">${set}${set}</div>`}else $('gal').remove();
   const tour=[...(d.tour||[])].sort((x,y)=>String(x.fecha).localeCompare(String(y.fecha)));
   const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
   const up=tour.filter(t=>String(t.fecha)>=today), past=tour.filter(t=>String(t.fecha)<today).reverse();
@@ -395,7 +405,8 @@ function render(d){
   if(k.releases_playlist)$('kpl').innerHTML=`<iframe src="${esc(emb(k.releases_playlist))}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Releases de Kitsune Records en Spotify"></iframe>`;
 }
 
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
+const reveal=()=>{const els=document.querySelectorAll('section h2, .card, .gig, .radio, .last, .clip, .ses, .dls, .dl, .book, .prod, .stats div, .bio .pic, .kit > div, .rel2');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.9)return;el.classList.add('rv');el.style.transitionDelay=(el.matches('.card,.gig,.dl,.stats div')?(i%4)*80:0)+'ms';io.observe(el)})};
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);reveal();const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}).catch(()=>{$('bioTxt').textContent='No se pudo cargar el contenido (data.json).'});
 }
 </script>
 </body>
