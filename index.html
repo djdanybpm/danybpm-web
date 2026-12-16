@@ -43,10 +43,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font:500 17px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35),0 0 22px rgba(255,229,0,.12);transition:color .2s,text-shadow .2s}
 nav ul a:hover{color:var(--y);text-shadow:0 0 12px rgba(255,229,0,.55)}
+.navw{max-width:none;padding:0 clamp(20px,3.2vw,56px)}
 .burger{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer}
 @media(max-width:860px){.burger{display:block}nav ul{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:#070707;border-bottom:1px solid var(--line);display:none}nav ul.open{display:flex}nav ul a{display:block;padding:16px 20px;font-size:22px}}
 </style>
-<nav id="nav"><div class="wrap">
+<nav id="nav"><div class="wrap navw">
   <a class="brand" href="#top" id="brand">DANY <b>BPM</b></a>
   <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
   <ul id="menu">
@@ -82,7 +83,7 @@ nav ul a:hover{color:var(--y);text-shadow:0 0 12px rgba(255,229,0,.55)}
 <header class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
   <div class="eq" aria-hidden="true" id="eq"></div>
-  <div class="wrap">
+  <div class="wrap navw">
     <p class="tag" id="lema">Hard Dance · Makina · Jumpstyle</p>
     <h1 id="h1"><span class="sr">Dany BPM</span><img class="logo" id="heroLogo" src="images/logo-dany-bpm.webp" alt=""></h1>
     <div class="cta"><a class="btn" href="#music">Escuchar</a><a class="btn ghost" href="#contact">Booking</a></div>
