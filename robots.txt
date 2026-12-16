@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prueba.html
+
+Sitemap: https://danybpm.com/sitemap.xml
