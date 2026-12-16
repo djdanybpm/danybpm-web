@@ -8,7 +8,7 @@
 <meta name="description" content="Dany BPM — DJ, productor y locutor de hard dance, makina y jumpstyle. Booking: info@danybpm.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070707;--bg2:#121212;--ink:#f4f4f4;--mute:#a3a3a3;--y:#ffe500;--line:#262626}
 *{box-sizing:border-box;min-width:0}
@@ -41,10 +41,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .brand{font:28px Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}.brand b{color:var(--y);font-weight:400}
 .brand img{height:40px;display:block}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-nav ul a{text-decoration:none;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-nav ul a:hover{color:var(--y)}
+nav ul a{text-decoration:none;font:500 17px/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35),0 0 22px rgba(255,229,0,.12);transition:color .2s,text-shadow .2s}
+nav ul a:hover{color:var(--y);text-shadow:0 0 12px rgba(255,229,0,.55)}
 .burger{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer}
-@media(max-width:860px){.burger{display:block}nav ul{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:#070707;border-bottom:1px solid var(--line);display:none}nav ul.open{display:flex}nav ul a{display:block;padding:16px 20px;font-size:18px}}
+@media(max-width:860px){.burger{display:block}nav ul{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:#070707;border-bottom:1px solid var(--line);display:none}nav ul.open{display:flex}nav ul a{display:block;padding:16px 20px;font-size:22px}}
 </style>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top" id="brand">DANY <b>BPM</b></a>
@@ -111,20 +111,13 @@ nav ul a:hover{color:var(--y)}
 </div></section>
 
 <style>
-.tape{position:relative;height:clamp(120px,13vw,190px);overflow:hidden;pointer-events:none}
-.tape .s{position:absolute;left:-6%;width:112%;top:50%;padding:12px 0;white-space:nowrap;overflow:hidden;font:clamp(20px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.tape .a{background:var(--y);color:#000;transform:translateY(-50%) rotate(-3.5deg);z-index:2}
-.tape .b{background:#fff;color:#000;transform:translateY(-50%) rotate(3.5deg)}
-.tape .s>div{display:inline-flex;align-items:center;gap:clamp(40px,5vw,80px);padding-right:clamp(40px,5vw,80px);animation:mq 34s linear infinite}
-.tape .s img{height:clamp(26px,3vw,40px);width:auto;display:block;flex:none}
-.tape .s{padding:14px 0}
-.tape.kit{background:linear-gradient(180deg,var(--y) 0 50%,#0b0f1a 50%)}
-.tape.kit .a{background:#0b0f1a;border-top:2px solid #e8432e;border-bottom:2px solid #e8432e}.tape.kit .b{background:#e8432e}
-.tape .b>div{animation-direction:reverse;animation-duration:40s}
-.tape.flip .a{transform:translateY(-50%) rotate(3.5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-3.5deg)}
-@media(max-width:760px){.tape .a{transform:translateY(-50%) rotate(-5deg)}.tape .b{transform:translateY(-50%) rotate(5deg)}.tape.flip .a{transform:translateY(-50%) rotate(5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-5deg)}}
+.tape{background:var(--y);height:clamp(44px,4.2vw,58px);overflow:hidden;display:flex;align-items:center}
+.tape .row{display:flex;align-items:center;justify-content:space-around;gap:clamp(36px,5vw,72px);width:100%;padding:0 clamp(18px,3vw,40px);overflow:hidden}
+.tape img{height:clamp(14px,1.4vw,19px);width:auto;flex:none;opacity:.85}
+.tape.tkit{background:#e8432e}
+.tape.tkit img{height:clamp(20px,1.9vw,26px)}
 </style>
-<div class="tape" aria-hidden="true" data-t="0"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<div class="tape" aria-hidden="true"><div class="row"></div></div>
 <style>
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .card{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:.2s}
@@ -140,7 +133,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="news" id="newsList"></div>
 </div></section>
 
-<div class="tape flip" aria-hidden="true" data-t="1"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<div class="tape" aria-hidden="true"><div class="row"></div></div>
 <style>
 .tabs{display:flex;gap:8px;margin-bottom:24px}
 .tabs button{min-height:44px;padding:0 20px;background:none;border:2px solid var(--line);color:var(--mute);font:800 14px Inter,sans-serif;text-transform:uppercase;cursor:pointer}
@@ -171,7 +164,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="gigs" id="gigs"></div>
 </div></section>
 
-<div class="tape" aria-hidden="true" data-t="2"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<div class="tape" aria-hidden="true"><div class="row"></div></div>
 <style>
 #music{background:#0c0c0c}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:96px}
@@ -242,7 +235,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   </div>
 </div></section>
 
-<div class="tape flip" aria-hidden="true" data-t="3"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<div class="tape" aria-hidden="true"><div class="row"></div></div>
 <style>
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .prod{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -291,7 +284,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   </div>
 </div></section>
 
-<div class="tape kit" aria-hidden="true" data-t="4"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
+<div class="tape tkit" aria-hidden="true"><div class="row"></div></div>
 <style>
 #kitsune{background:#0b0f1a;border:0;position:relative;overflow:hidden}
 #kitsune::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 85% 20%,rgba(232,67,46,.18),transparent 70%)}
@@ -349,7 +342,7 @@ $('menu').addEventListener('click',e=>{if(e.target.tagName==='A')$('menu').class
 
 function render(d){
   const a=d.artista||{};
-  document.querySelectorAll('.tape').forEach(t=>{const k=t.classList.contains('kit');const fa=k?'images/kitsune-wordmark.webp':'images/logo-dany-bpm-negro.webp',fb=k?'images/kitsune-wordmark-negro.webp':'images/logo-dany-bpm-negro.webp';const run=f=>`<img src="${f}" alt="" loading="lazy">`.repeat(14);t.querySelector('.a>div').innerHTML=run(fa);t.querySelector('.b>div').innerHTML=run(fb)});
+  document.querySelectorAll('.tape').forEach(t=>{const f=t.classList.contains('tkit')?'images/kitsune-wordmark-negro.webp':'images/logo-dany-bpm-negro.webp';t.querySelector('.row').innerHTML=`<img src="${f}" alt="">`.repeat(9)});
 
   if(a.logo)$('brand').innerHTML=`<img src="${esc(a.logo)}" alt="Dany BPM">`;
   if(a.lema)$('lema').textContent=a.lema;
