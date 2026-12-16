@@ -262,5 +262,22 @@
     "texto": "Un pack de temas de Dany BPM para tu USB. Déjame tu email y te lo envío al momento.",
     "cuenta": "2872494",
     "formulario": "FDl8H2"
-  }
+  },
+  "seguidores": [
+    {
+      "red": "Instagram",
+      "cifra": 89300,
+      "url": "https://www.instagram.com/danybpm/"
+    },
+    {
+      "red": "TikTok",
+      "cifra": 31200,
+      "url": "https://www.tiktok.com/@djdanybpm"
+    },
+    {
+      "red": "YouTube",
+      "cifra": 30500,
+      "url": "https://www.youtube.com/danybpm"
+    }
+  ]
 }

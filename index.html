@@ -361,12 +361,20 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .mail{font:clamp(26px,4.4vw,58px)/1.05 Anton,Impact,sans-serif;text-decoration:none;word-break:break-all;display:block;margin-top:18px}
 .mail:hover{text-decoration:underline}
 #contact .btn{background:#000;color:var(--y);border-color:#000}#contact .btn:hover{background:transparent;color:#000}
+.fol{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:0 0 64px;border-top:3px solid #000;border-bottom:3px solid #000}
+.fol a{display:block;padding:22px 18px;text-decoration:none;color:#000;border-right:3px solid #000;transition:background .2s}
+.fol a:last-child{border-right:0}.fol a:hover{background:#000;color:var(--y)}
+.fol b{display:block;font:clamp(44px,6vw,84px)/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.fol span{display:block;margin-top:8px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.fol .tot{background:#000;color:var(--y)}.fol .tot:hover{background:#111}
+@media(max-width:760px){.fol{grid-template-columns:1fr 1fr}.fol a{border-bottom:3px solid #000}.fol a:nth-child(2n){border-right:0}.fol a:nth-last-child(-n+2){border-bottom:0}}
 .soc{display:flex;flex-wrap:wrap;gap:10px}
 .soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid #000;font-weight:800;text-decoration:none;font-size:14px;text-transform:uppercase}
 .soc a:hover{background:#000;color:var(--y)}
 @media(max-width:760px){.ct{grid-template-columns:1fr}}
 </style>
 <section id="contact"><div class="wrap">
+  <div class="fol" id="fol" hidden></div>
   <div class="ct">
     <div>
       <h2>Booking &amp; Contact</h2>
@@ -518,6 +526,11 @@ function render(d){
   $('mail').textContent=mail;$('mail').href='mailto:'+mail;
   if(a.presskit)$('press').href=a.presskit;else $('press').hidden=true;
   $('press').target='_blank';
+  const fl=d.seguidores||[];
+  if(fl.length){const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':String(Math.round(n));const tot=fl.reduce((s,x)=>s+(+x.cifra||0),0);
+    $('fol').innerHTML=fl.map(x=>`<a href="${esc(x.url||'#')}" target="_blank" rel="noopener"><b data-n="${+x.cifra||0}">0</b><span>${esc(x.red)}</span></a>`).join('')+`<a class="tot" href="#contact"><b data-n="${tot}" data-plus="1">0</b><span>Seguidores en total</span></a>`;$('fol').hidden=false;
+    const run=el=>{const n=+el.dataset.n,pl=el.dataset.plus?'+':'',t0=performance.now(),dur=1600;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pl+fmt(n*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+    const bs=[...$('fol').querySelectorAll('b')];if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){bs.forEach(run);io.disconnect()}},{threshold:.4});io.observe($('fol'))}else bs.forEach(b=>b.textContent=(b.dataset.plus?'+':'')+fmt(+b.dataset.n))}
   $('soc').innerHTML=(d.redes||[]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a>`).join('');
 
   const k=d.kitsune||{};
