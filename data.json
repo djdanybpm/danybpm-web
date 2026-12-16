@@ -256,7 +256,7 @@
     }
   ],
   "pack": {
-    "activo": false,
+    "activo": true,
     "etiqueta": "Gratis",
     "titulo": "Pack de bienvenida",
     "texto": "Un pack de temas de Dany BPM para tu USB. Déjame tu email y te lo envío al momento.",
