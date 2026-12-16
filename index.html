@@ -53,7 +53,18 @@ html.nogate #gate{display:none}
 @media (prefers-reduced-motion:reduce){#gate.go .lg{animation:none;opacity:0}}
 </style>
 <script>try{if(location.hash||sessionStorage.getItem('dbpm-in'))document.documentElement.classList.add('nogate');else document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
-</head>
+<style>
+html .hero .eq{display:none}
+html .hero-bg{background:#050505}
+html .hero-bg img{left:50%;right:auto;top:0;bottom:auto;height:100%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;animation:kbc 20s ease-in-out infinite alternate;-webkit-mask:radial-gradient(ellipse 50% 62% at 50% 40%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 50% 62% at 50% 40%,#000 58%,transparent 100%)}
+@keyframes kbc{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.05)}}
+html .hero-bg::after{background:linear-gradient(0deg,#050505 4%,rgba(5,5,5,.75) 22%,transparent 48%)}
+html .hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:48px}
+html .hero .logo{width:min(560px,80vw)}
+html .hero p.tag{text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px #000}
+html .hero .cta{justify-content:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);width:min(640px,90vw)}
+@media(max-width:760px){html .hero-bg img{top:24px;height:72%;-webkit-mask:linear-gradient(180deg,transparent 0,#000 9%,#000 68%,transparent 100%)!important;mask:linear-gradient(180deg,transparent 0,#000 9%,#000 68%,transparent 100%)!important}html .hero-bg::after{background:linear-gradient(0deg,#050505 30%,rgba(5,5,5,.6) 42%,transparent 60%)}}
+</style></head>
 <body>
 <div id="gate" role="dialog" aria-label="Entrar en la web de Dany BPM"><div class="in">
   <img class="lg" src="images/logo-dany-bpm.webp" alt="Dany BPM">
