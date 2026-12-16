@@ -57,6 +57,14 @@ content:
           - { name: texto, label: Texto corto, type: text }
           - { name: imagen, label: Imagen, type: image }
           - { name: enlace, label: Enlace (opcional), type: string }
+      - name: tour
+        label: TOUR (fechas)
+        type: object
+        list: true
+        fields:
+          - { name: fecha, label: Fecha, type: date }
+          - { name: evento, label: Evento, type: string }
+          - { name: lugar, label: "Lugar (o Próximamente)", type: string }
       - name: musica
         label: MUSIC
         type: object

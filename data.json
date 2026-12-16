@@ -150,5 +150,87 @@
     "portada": "images/libro-el-sueno-de-ser-dj.webp",
     "enlace": "https://amzn.to/34oi9ik"
   },
-  "tienda_proximamente": "Próximamente: nuevos sample packs y plugins de Dany BPM."
+  "tienda_proximamente": "Próximamente: nuevos sample packs y plugins de Dany BPM.",
+  "tour": [
+    {
+      "fecha": "2026-12-05",
+      "evento": "Aniversario MR Dance Club",
+      "lugar": "Monreal del Campo"
+    },
+    {
+      "fecha": "2026-12-12",
+      "evento": "Live 90's & 2000",
+      "lugar": "León"
+    },
+    {
+      "fecha": "2026-12-19",
+      "evento": "6º Aniversario LOS40 Dance",
+      "lugar": "Las Ventas, Madrid"
+    },
+    {
+      "fecha": "2026-12-19",
+      "evento": "San-Bar",
+      "lugar": "Navas de Oro"
+    },
+    {
+      "fecha": "2026-12-25",
+      "evento": "Tardeo Remember WOW",
+      "lugar": "Manresa"
+    },
+    {
+      "fecha": "2026-12-26",
+      "evento": "Ballena Sound",
+      "lugar": "Santander"
+    },
+    {
+      "fecha": "2026-12-26",
+      "evento": "Winter Pueblos",
+      "lugar": "Almanza"
+    },
+    {
+      "fecha": "2026-12-31",
+      "evento": "Actuación bomba sorpresa",
+      "lugar": "Próximamente"
+    },
+    {
+      "fecha": "2027-01-09",
+      "evento": "Winter Fest",
+      "lugar": "Navares"
+    },
+    {
+      "fecha": "2027-01-09",
+      "evento": "Happystar",
+      "lugar": "El Perelló"
+    },
+    {
+      "fecha": "2027-01-23",
+      "evento": "Tributo Pont Aeri Manresa",
+      "lugar": "WOW Manresa"
+    },
+    {
+      "fecha": "2027-01-30",
+      "evento": "Remember Paradise - Fabrik",
+      "lugar": "Madrid"
+    },
+    {
+      "fecha": "2027-02-06",
+      "evento": "Carnaval",
+      "lugar": "Ayora"
+    },
+    {
+      "fecha": "2027-02-13",
+      "evento": "Tardeo Pop Hits",
+      "lugar": "Vilanova i la Geltrú"
+    },
+    {
+      "fecha": "2027-02-20",
+      "evento": "Aniversario Makineros",
+      "lugar": "Sils"
+    },
+    {
+      "fecha": "2027-02-27",
+      "evento": "Andorra",
+      "lugar": "Próximamente"
+    }
+  ]
 }

@@ -46,7 +46,7 @@ nav ul a:hover{color:var(--y)}
   <a class="brand" href="#top" id="brand">DANY <b>BPM</b></a>
   <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
   <ul id="menu">
-    <li><a href="#bio">Bio</a></li><li><a href="#news">News</a></li><li><a href="#music">Music</a></li>
+    <li><a href="#bio">Bio</a></li><li><a href="#news">News</a></li><li><a href="#tour">Tour</a></li><li><a href="#music">Music</a></li>
     <li><a href="#shop">Shop</a></li><li><a href="#contact">Contact</a></li><li><a href="#kitsune">Kitsune Records</a></li>
   </ul>
 </div></nav>
@@ -115,6 +115,27 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 <section id="news"><div class="wrap">
   <div class="head"><h2>News</h2></div>
   <div class="news" id="newsList"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{min-height:44px;padding:0 20px;background:none;border:2px solid var(--line);color:var(--mute);font:800 14px Inter,sans-serif;text-transform:uppercase;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--y);color:#000;background:var(--y)}
+.gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.7fr);gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.gig:first-child{border-top:1px solid var(--line)}
+.gig .dt{font:28px/1 Anton,Impact,sans-serif;color:var(--y);text-transform:uppercase}
+.gig .dt small{display:block;font:700 12px Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.gig .ev{font:clamp(20px,2.4vw,28px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.gig .pl{color:#d6d6d6;font-weight:600;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
+.gig .pl.tba{color:var(--mute);font-style:italic}
+.gigs.past .gig{opacity:.55}
+.nogig{color:var(--mute);padding:20px 0}
+@media(max-width:700px){.gig{grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.gig .dt{grid-row:span 2;font-size:24px}.gig .pl{font-size:13px}}
+</style>
+<section id="tour"><div class="wrap">
+  <div class="head"><h2>Tour</h2><a class="btn ghost" href="#contact">Booking</a></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tUp" aria-selected="true">Próximas</button><button role="tab" id="tPast" aria-selected="false">Pasadas</button></div>
+  <div class="gigs" id="gigs"></div>
 </div></section>
 
 <style>
@@ -308,6 +329,15 @@ function render(d){
 
   const news=d.noticias||[];
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
+
+  const tour=[...(d.tour||[])].sort((x,y)=>String(x.fecha).localeCompare(String(y.fecha)));
+  const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  const up=tour.filter(t=>String(t.fecha)>=today), past=tour.filter(t=>String(t.fecha)<today).reverse();
+  const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],W=['dom','lun','mar','mié','jue','vie','sáb'];
+  const gig=t=>{const [y,m,dd]=String(t.fecha).split('-').map(Number);const dt=new Date(y,m-1,dd);const tba=/pr[oó]x/i.test(t.lugar||'');return `<div class="gig"><div class="dt">${dd} ${M[m-1]}<small>${W[dt.getDay()]} · ${y}</small></div><div class="ev">${esc(t.evento)}</div><div class="pl${tba?' tba':''}">${esc(t.lugar)}</div></div>`};
+  const showGigs=p=>{$('gigs').className='gigs'+(p?' past':'');const L=p?past:up;$('gigs').innerHTML=L.length?L.map(gig).join(''):`<p class="nogig">${p?'Aún no hay fechas pasadas.':'Nuevas fechas muy pronto.'}</p>`;$('tUp').setAttribute('aria-selected',!p);$('tPast').setAttribute('aria-selected',p)};
+  $('tUp').onclick=()=>showGigs(false);$('tPast').onclick=()=>showGigs(true);showGigs(false);
+  if(!past.length)$('tPast').hidden=true;
 
   const m=d.musica||{}, u=m.ultimo||{};
   const emb=s=>String(s||'').replace('open.spotify.com/','open.spotify.com/embed/').replace('/embed/embed/','/embed/').split('?')[0];
