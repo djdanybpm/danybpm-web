@@ -273,6 +273,22 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .clip p{color:var(--mute);font-weight:600;margin:0 0 26px}
 .ses h3{font-size:clamp(40px,6vw,72px);margin-bottom:24px}
 .ses .fr{aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:linear-gradient(135deg,#ffe500,#ffd000);color:#000;padding:clamp(28px,4vw,56px);margin-bottom:72px;position:relative;overflow:hidden}
+.pack::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border:40px solid rgba(0,0,0,.06);border-radius:50%}
+.pack .lbl{display:inline-block;background:#000;color:var(--y);font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.06em}
+.pack h3{font-size:clamp(44px,6vw,84px);margin:16px 0 10px;color:#000}
+.pack p{margin:0;font-size:18px;font-weight:600;max-width:42ch}
+.pack .pfm{position:relative;z-index:1;background:#0b0b0b;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pack .ml-form-embedContainer .ml-form-embedWrapper{background:#0b0b0b!important;border:0!important;max-width:none!important}
+.pack .ml-form-embedContainer .ml-form-embedBody .ml-form-embedContent h4{display:none!important}
+.pack .ml-form-embedContainer .ml-form-embedBody .ml-form-embedContent p,.pack .ml-form-embedContainer .ml-form-embedBody .ml-form-embedPermissions p,.pack .ml-form-embedContainer label,.pack .ml-form-embedContainer .label-description,.pack .ml-form-embedContainer .label-description p{color:#d6d6d6!important;font-family:Inter,sans-serif!important}
+.pack .ml-form-embedContainer a{color:#fff!important}
+.pack .ml-form-embedContainer input.form-control{background:#151515!important;border:1px solid #333!important;color:#fff!important;font:16px Inter,sans-serif!important;padding:14px!important;border-radius:0!important;height:auto!important}
+.pack .ml-form-embedContainer button.primary{background:var(--y)!important;color:#000!important;font:800 15px Inter,sans-serif!important;text-transform:uppercase!important;border-radius:0!important;padding:16px!important;height:auto!important}
+.pack .ml-form-embedContainer button.primary:hover{background:#fff!important}
+.pack .ml-form-successBody h4{color:var(--y)!important;font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase}
+.pack .ml-form-successBody p{color:#d6d6d6!important}
+@media(max-width:760px){.pack{grid-template-columns:1fr;gap:24px;margin-bottom:56px}}
 .dls h3{font-size:clamp(40px,6vw,72px);margin-bottom:8px}
 .dls>p{color:var(--mute);margin:0 0 28px}
 .dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -306,6 +322,7 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
   <div class="vids">
     <div class="clip" id="clip"></div>
     <div class="ses" id="ses"></div>
+    <div class="pack" id="pack" hidden></div>
     <div class="dls" id="descargas"></div>
   </div>
 </div></section>
@@ -480,6 +497,9 @@ function render(d){
 
   const lb=d.libro||{};
   if(lb.titulo){$('book').hidden=false;$('book').innerHTML=`<div class="cv">${img(lb.portada,lb.titulo,'Portada del libro')}</div><div><span class="lbl">Libro</span><h3>${esc(lb.titulo)}</h3><p>${esc(lb.texto)}</p>${lb.enlace?`<a class="btn" href="${esc(lb.enlace)}" target="_blank" rel="noopener">Comprar</a>`:''}</div>`}
+  const pk=d.pack||{};
+  if(pk.formulario&&(pk.activo||/[?&]pack=1/.test(location.search))){$('pack').innerHTML=`<div><span class="lbl">🎁 ${esc(pk.etiqueta||'Gratis')}</span><h3>${esc(pk.titulo||'Pack de bienvenida')}</h3><p>${esc(pk.texto||'')}</p></div><div class="pfm"><div class="ml-embedded" data-form="${esc(pk.formulario)}"></div></div>`;$('pack').hidden=false;
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account',String(pk.cuenta))}
   const dls=m.descargas||[];
   if(dls.length){
     $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small><a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a></div></div>`).join('')}</div>`;

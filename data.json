@@ -254,5 +254,13 @@
       "imagen": "images/tour-ifema-2.webp",
       "pie": "Oro Viejo · IFEMA, Madrid"
     }
-  ]
+  ],
+  "pack": {
+    "activo": false,
+    "etiqueta": "Gratis",
+    "titulo": "Pack de bienvenida",
+    "texto": "Un pack de temas de Dany BPM para tu USB. Déjame tu email y te lo envío al momento.",
+    "cuenta": "2872494",
+    "formulario": "FDl8H2"
+  }
 }
