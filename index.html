@@ -314,6 +314,21 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .modal p{color:#d6d6d6;margin:0 0 22px}
 .modal .soc2{display:grid;gap:10px}
 .modal .soc2 a{justify-content:center}
+.modal .card{max-height:calc(100vh - 40px);overflow-y:auto}
+.modal .mlf{margin-top:24px;padding-top:20px;border-top:1px solid #2a2a2a;text-align:left}
+.modal .mlf h4{font:400 22px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;margin:0 0 6px}
+.modal .mlf>p{font-size:14px;color:#9a9a9a;margin:0 0 6px}
+.modal .mlf small{display:block;font-size:12px;color:#777;margin-top:6px}
+.modal .mlf small a{color:#aaa}
+#modal .mlf .ml-form-embedContainer .ml-form-embedWrapper{background:transparent!important;border:0!important;max-width:none!important}
+#modal .mlf .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody{padding:0!important}
+#modal .mlf .ml-form-embedContent{display:none!important}
+#modal .mlf .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input.form-control{background:#151515!important;border:1px solid #333!important;color:#fff!important;font:16px Inter,sans-serif!important;padding:13px!important;border-radius:0!important;height:auto!important}
+#modal .mlf .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary{background:var(--y)!important;color:#000!important;font:800 14px Inter,sans-serif!important;text-transform:uppercase!important;border-radius:0!important;padding:14px!important;height:auto!important;border:0!important}
+#modal .mlf .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary:hover{background:#fff!important}
+#modal .mlf .ml-form-successBody{padding:0!important}
+#modal .mlf .ml-form-successBody h4{color:var(--y)!important;font:400 26px Anton,Impact,sans-serif!important;text-transform:uppercase}
+#modal .mlf .ml-form-successBody p{color:#d6d6d6!important;font-family:Inter,sans-serif!important}
 .modal .x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
 @media(max-width:760px){.last{grid-template-columns:1fr;gap:24px}.player iframe{height:480px}.clip{grid-template-columns:1fr;gap:24px}.vids{margin-top:72px;gap:72px}}
 </style>
@@ -431,7 +446,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--y)}
 </style>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><button class="x" id="mx" aria-label="Cerrar">×</button><h3 id="mt">¡Disfrútalo!</h3><p>Tu descarga ya ha empezado. Si te mola, sígueme para no perderte las próximas.</p><div class="soc2" id="msoc"></div></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><button class="x" id="mx" aria-label="Cerrar">×</button><h3 id="mt">¡Disfrútalo!</h3><p>Tu descarga ya ha empezado. Si te mola, sígueme para no perderte las próximas.</p><div class="soc2" id="msoc"></div><div class="mlf" id="mlf"><h4>¿Quieres mis próximos temas antes que nadie?</h4><p>Te aviso por email de nuevos lanzamientos y descargas gratis. Sin spam.</p><div class="ml-embedded" data-form="eU4OlP"></div><small>Al apuntarte aceptas recibir emails de Dany BPM. Puedes darte de baja cuando quieras. <a href="/legal.html#privacidad">Privacidad</a>.</small></div></div></div>
 <style>
 .ckph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;min-height:152px;padding:24px;background:#141414;border:1px dashed #3a3a3a;color:#cfcfcf;font:inherit;text-align:center;cursor:pointer}
 .ckph b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;color:#fff;letter-spacing:.02em}
@@ -521,7 +536,8 @@ function render(d){
   if(dls.length){
     $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small><a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a></div></div>`).join('')}</div>`;
     $('msoc').innerHTML=(d.redes||[]).filter(r=>/spotify|instagram|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn${/spotify/i.test(r.nombre)?'':' ghost'}" href="${esc(r.url)}" target="_blank" rel="noopener">Sígueme en ${esc(r.nombre)}</a>`).join('');
-    $('descargas').addEventListener('click',e=>{if(e.target.closest('.dlb'))setTimeout(()=>{$('modal').hidden=false;$('mx').focus()},400)});
+    let mlOn=false;const mlLoad=()=>{if(mlOn)return;mlOn=true;if(!window.ml){(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2872494')}};
+    $('descargas').addEventListener('click',e=>{if(e.target.closest('.dlb')){mlLoad();setTimeout(()=>{$('modal').hidden=false;$('mx').focus()},400)}});
     const close=()=>{$('modal').hidden=true};
     $('mx').addEventListener('click',close);
     $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
