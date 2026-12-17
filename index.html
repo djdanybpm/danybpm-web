@@ -290,6 +290,13 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 .pack .ml-form-successBody h4{color:var(--y)!important;font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase}
 .pack .ml-form-successBody p{color:#d6d6d6!important}
 @media(max-width:760px){.pack{grid-template-columns:1fr;gap:24px;margin-bottom:56px}}
+.pack.tz{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.pack .cvr{position:relative;z-index:1;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:rotate(-2deg);transition:transform .3s}
+.pack .cvr:hover{transform:rotate(0) scale(1.02)}
+.pack .cvr img{display:block;width:100%;height:auto}
+.pack .pbt{margin-top:24px;background:#000;color:var(--y);border-color:#000;position:relative;z-index:1}
+.pack .pbt:hover{background:#fff;color:#000;border-color:#fff}
+@media(max-width:760px){.pack.tz{grid-template-columns:1fr}.pack .cvr{max-width:360px}}
 .dls h3{font-size:clamp(40px,6vw,72px);margin-bottom:8px}
 .dls>p{color:var(--mute);margin:0 0 28px}
 .dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -507,7 +514,8 @@ function render(d){
   const lb=d.libro||{};
   if(lb.titulo){$('book').hidden=false;$('book').innerHTML=`<div class="cv">${img(lb.portada,lb.titulo,'Portada del libro')}</div><div><span class="lbl">Libro</span><h3>${esc(lb.titulo)}</h3><p>${esc(lb.texto)}</p>${lb.enlace?`<a class="btn" href="${esc(lb.enlace)}" target="_blank" rel="noopener">Comprar</a>`:''}</div>`}
   const pk=d.pack||{};
-  if(pk.formulario&&(pk.activo||/[?&]pack=1/.test(location.search))){$('pack').innerHTML=`<div><span class="lbl">🎁 ${esc(pk.etiqueta||'Gratis')}</span><h3>${esc(pk.titulo||'Pack de bienvenida')}</h3><p>${esc(pk.texto||'')}</p></div><div class="pfm"><div class="ml-embedded" data-form="${esc(pk.formulario)}"></div></div>`;$('pack').hidden=false;
+  if(pk.enlace&&(pk.activo||/[?&]pack=1/.test(location.search))){$('pack').classList.add('tz');$('pack').innerHTML=`${pk.portada?`<a class="cvr" href="${esc(pk.enlace)}" target="_blank" rel="noopener"><img src="${esc(pk.portada)}" alt="${esc(pk.titulo)}" loading="lazy"></a>`:''}<div><span class="lbl">🎁 ${esc(pk.etiqueta||'Gratis')}</span><h3>${esc(pk.titulo)}</h3><p>${esc(pk.texto||'')}</p><a class="btn pbt" href="${esc(pk.enlace)}" target="_blank" rel="noopener">${esc(pk.boton||'Conseguirlo')}</a></div>`;$('pack').hidden=false}
+  else if(pk.formulario&&(pk.activo||/[?&]pack=1/.test(location.search))){$('pack').innerHTML=`<div><span class="lbl">🎁 ${esc(pk.etiqueta||'Gratis')}</span><h3>${esc(pk.titulo||'Pack de bienvenida')}</h3><p>${esc(pk.texto||'')}</p></div><div class="pfm"><div class="ml-embedded" data-form="${esc(pk.formulario)}"></div></div>`;$('pack').hidden=false;
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account',String(pk.cuenta))}
   const dls=m.descargas||[];
   if(dls.length){

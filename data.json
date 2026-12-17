@@ -256,12 +256,13 @@
     }
   ],
   "pack": {
-    "activo": true,
-    "etiqueta": "Gratis",
-    "titulo": "Pack de bienvenida",
-    "texto": "Un pack de temas de Dany BPM para tu USB. Déjame tu email y te lo envío al momento.",
-    "cuenta": "2872494",
-    "formulario": "FDl8H2"
+    "activo": false,
+    "etiqueta": "Free download",
+    "titulo": "Makina Bases EP",
+    "texto": "Gratis para seguidores. Mándame la palabra MAKINA por mensaje en Instagram y te llega el enlace de descarga al momento.",
+    "portada": "images/makina-bases.webp",
+    "boton": "Pedirlo por Instagram",
+    "enlace": "https://ig.me/m/danybpm"
   },
   "seguidores": [
     {
