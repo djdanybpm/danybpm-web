@@ -256,13 +256,13 @@
     }
   ],
   "pack": {
-    "activo": false,
+    "activo": true,
     "etiqueta": "Free download",
     "titulo": "Makina Bases EP",
-    "texto": "Gratis para seguidores. Mándame la palabra MAKINA por mensaje en Instagram y te llega el enlace de descarga al momento.",
+    "texto": "Comenta la palabra MAKINA en mi reel y te las regalo 🎁 Te llega el enlace de descarga por mensaje al momento.",
     "portada": "images/makina-bases.webp",
-    "boton": "Pedirlo por Instagram",
-    "enlace": "https://ig.me/m/danybpm"
+    "boton": "Ir al reel",
+    "enlace": "https://www.instagram.com/p/DhDoBRqMyNV/"
   },
   "seguidores": [
     {
