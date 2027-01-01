@@ -1,284 +1,307 @@
 {
-  "artista": {
-    "nombre": "DANY BPM",
-    "logo": "images/logo-dany-bpm.webp",
-    "lema": "Hard Dance · Makina · Jumpstyle",
-    "foto_portada": "images/portada-cine.webp",
-    "email_booking": "info@danybpm.com",
-    "presskit": "https://www.dropbox.com/sh/q5r2ql1t2hkz9ip/AACOd9B5CIgrTm_HekKyoeX8a?dl=0"
+ "artista": {
+  "nombre": "DANY BPM",
+  "logo": "images/logo-dany-bpm.webp",
+  "lema": "Hard Dance · Makina · Jumpstyle",
+  "foto_portada": "images/portada-cine.webp",
+  "email_booking": "info@danybpm.com",
+  "presskit": "https://www.dropbox.com/sh/q5r2ql1t2hkz9ip/AACOd9B5CIgrTm_HekKyoeX8a?dl=0"
+ },
+ "redes": [
+  {
+   "nombre": "Instagram",
+   "url": "https://www.instagram.com/danybpm/"
   },
-  "redes": [
-    {
-      "nombre": "Instagram",
-      "url": "https://www.instagram.com/danybpm/"
-    },
-    {
-      "nombre": "Spotify",
-      "url": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-    },
-    {
-      "nombre": "TikTok",
-      "url": "https://www.tiktok.com/@djdanybpm"
-    },
-    {
-      "nombre": "YouTube",
-      "url": "https://www.youtube.com/danybpm"
-    },
-    {
-      "nombre": "SoundCloud",
-      "url": "https://soundcloud.com/danybpm"
-    },
-    {
-      "nombre": "Facebook",
-      "url": "https://www.facebook.com/djdanybpm"
-    },
-    {
-      "nombre": "X / Twitter",
-      "url": "https://twitter.com/DanyBPM"
-    }
+  {
+   "nombre": "Spotify",
+   "url": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
+  },
+  {
+   "nombre": "TikTok",
+   "url": "https://www.tiktok.com/@djdanybpm"
+  },
+  {
+   "nombre": "YouTube",
+   "url": "https://www.youtube.com/danybpm"
+  },
+  {
+   "nombre": "SoundCloud",
+   "url": "https://soundcloud.com/danybpm"
+  },
+  {
+   "nombre": "Facebook",
+   "url": "https://www.facebook.com/djdanybpm"
+  },
+  {
+   "nombre": "X / Twitter",
+   "url": "https://twitter.com/DanyBPM"
+  }
+ ],
+ "bio": {
+  "titular": "Uno de los DJ's y productores más relevantes de la escena Hard Dance & Remember de España",
+  "texto": "DJ y productor con más de 25 años de trayectoria. Premiado en 2026 como Mejor Productor de Música Electrónica de España (AEDYP).\n\nHa sido DJ residente de salas como Pont Aeri, Chasis, Set4Dos o Cherrymoon (Bélgica), entre otras. Ha actuado en algunos de los mejores eventos hard de España, Holanda, Inglaterra, Alemania, Italia y Austria, en festivales como Medusa, Decibel Outdoor, Duro Festival, Electric Love, Pussy Lounge, Nature One o The Qontinent – A Summer Story, y en muchísimos de los mejores eventos de España e internacionales.\n\nCreador de éxitos virales como «Sara Perche Ti Amo», «Me Voy de Fiesta» o «Felicità», entre muchos otros, que acumulan millones de reproducciones. Es autor del libro «El sueño de ser DJ».\n\nCada domingo presenta LOS40 Hard Dance en LOS40 Dance.",
+  "cifras": [
+   {
+    "numero": "+25",
+    "texto": "años de carrera"
+   },
+   {
+    "numero": "+300",
+    "texto": "producciones"
+   },
+   {
+    "numero": "3",
+    "texto": "temas con +5M streams"
+   },
+   {
+    "numero": "AEDYP",
+    "texto": "Mejor Productor 2026"
+   }
   ],
-  "bio": {
-    "titular": "Uno de los DJ's y productores más relevantes de la escena Hard Dance & Remember de España",
-    "texto": "DJ y productor con más de 25 años de trayectoria. Premiado en 2026 como Mejor Productor de Música Electrónica de España (AEDYP).\n\nHa sido DJ residente de salas como Pont Aeri, Chasis, Set4Dos o Cherrymoon (Bélgica), entre otras. Ha actuado en algunos de los mejores eventos hard de España, Holanda, Inglaterra, Alemania, Italia y Austria, en festivales como Medusa, Decibel Outdoor, Duro Festival, Electric Love, Pussy Lounge, Nature One o The Qontinent – A Summer Story, y en muchísimos de los mejores eventos de España e internacionales.\n\nCreador de éxitos virales como «Sara Perche Ti Amo», «Me Voy de Fiesta» o «Felicità», entre muchos otros, que acumulan millones de reproducciones. Es autor del libro «El sueño de ser DJ».\n\nCada domingo presenta LOS40 Hard Dance en LOS40 Dance.",
-    "cifras": [
-      {
-        "numero": "+25",
-        "texto": "años de carrera"
-      },
-      {
-        "numero": "+300",
-        "texto": "producciones"
-      },
-      {
-        "numero": "3",
-        "texto": "temas con +5M streams"
-      },
-      {
-        "numero": "AEDYP",
-        "texto": "Mejor Productor 2026"
-      }
-    ],
-    "foto": "images/bio.webp"
+  "foto": "images/bio.webp"
+ },
+ "noticias": [
+  {
+   "fecha": "2026-12-31",
+   "titulo": "¡DANY BPM en la Gala de Nochevieja de TVE!",
+   "texto": "Junto a Rebeca y Sofía Cristo, actuó en la gala televisiva ¡Feliz 2027! de La 1.",
+   "imagen": "",
+   "enlace": "https://www.instagram.com/p/DhpxQeqs-td/"
   },
-  "noticias": [
-    {
-      "fecha": "2026-03-10",
-      "titulo": "Premio AEDYP a Mejor Productor de España",
-      "texto": "Dany BPM recibe el premio a Mejor Productor de Música Electrónica de España.",
-      "imagen": "",
-      "enlace": "https://www.instagram.com/p/DblsP__sbE7/"
-    },
-    {
-      "fecha": "2026-04-26",
-      "titulo": "Presentando remix \"Duro de pelar\" en Telecinco",
-      "texto": "Dany BPM presenta junto a Rebeca y Sofía Cristo el remix en Fiesta de Telecinco.",
-      "imagen": "",
-      "enlace": "https://www.instagram.com/p/DXmzF25DMuw/"
-    },
-    {
-      "fecha": "2026-11-20",
-      "titulo": "Felicità supera los 5 millones de reproducciones",
-      "texto": "El tema con la voz de María Fernández sigue creciendo y ya pasa de los cinco millones en Spotify.",
-      "imagen": "",
-      "enlace": "https://www.instagram.com/p/Df13kAGslpH/"
-    },
-    {
-      "fecha": "2026-10-02",
-      "titulo": "Ya disponible: Dub-I-Dub",
-      "texto": "Versión original y extended mix, en todas las plataformas.",
-      "imagen": "",
-      "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
-    }
-  ],
-  "musica": {
-    "radio": {
-      "etiqueta": "Radio · Podcast",
-      "titulo": "LOS40 Hard Dance",
-      "texto": "Escucha el programa de Dany BPM en LOS40 Dance.",
-      "horario": "Domingos de 22:00 a 23:00",
-      "imagen": "images/los40-hard-dance.webp",
-      "enlace": "https://los40.com/podcast/los40-hard-dance-los40-os/"
-    },
-    "ultimo": {
-      "titulo": "Dub-I-Dub",
-      "subtitulo": "Dany BPM · Octubre 2026",
-      "portada": "images/dub-i-dub.webp",
-      "enlace": "https://open.spotify.com/album/6y7lUgYi7pLQCNZqfNYpTQ",
-      "spotify_tema": "https://open.spotify.com/album/6y7lUgYi7pLQCNZqfNYpTQ"
-    },
-    "top_hits_playlist": "https://open.spotify.com/playlist/0Wrr3yQG52mQoV7FU71ZB3",
-    "videoclip": {
-      "titulo": "Sube que te llevo",
-      "artistas": "Dany BPM x Me Das Mucho Amor",
-      "miniatura": "images/sube-que-te-llevo.webp",
-      "youtube": "https://www.youtube.com/watch?v=nWLSq2nfprY"
-    },
-    "sesiones_playlist": "https://www.youtube.com/playlist?list=PLJHHHzQYiSUNZr7foeB3MbNmWyKMY8L3_",
-    "descargas": [
-      {
-        "titulo": "Agárrame (Dany BPM Vice City Edit)",
-        "artista": "Chimbala x Omega",
-        "portada": "images/dl-agarrame.webp",
-        "archivo": "descargas/Chimbala x Omega - Agarrame (Dany BPM Vice City Edit).mp3"
-      },
-      {
-        "titulo": "Jamaican Bam Bam (Jumpstyle Remix)",
-        "artista": "Dany BPM",
-        "portada": "images/dl-jamaican-bam-bam.webp",
-        "archivo": "descargas/Dany BPM - Jamaican Bam Bam (Jumpstyle Remix).mp3"
-      },
-      {
-        "titulo": "Rumore Kimiko",
-        "artista": "Dany BPM",
-        "portada": "images/dl-rumore-kimiko.webp",
-        "archivo": "descargas/Dany BPM - Rumore Kimiko.mp3"
-      },
-      {
-        "titulo": "Disturbing Paradise (Dany BPM Bootleg)",
-        "artista": "Ueberrest",
-        "portada": "images/dl-ueberrest.webp",
-        "archivo": "descargas/Ueberrest - Disturbing Paradise (Dany BPM Bootleg).mp3"
-      }
-    ]
+  {
+   "fecha": "2026-03-10",
+   "titulo": "Premio AEDYP a Mejor Productor de España",
+   "texto": "Dany BPM recibe el premio a Mejor Productor de Música Electrónica de España.",
+   "imagen": "",
+   "enlace": "https://www.instagram.com/p/DblsP__sbE7/"
   },
-  "tienda": [],
-  "kitsune": {
-    "logo": "images/kitsune-logo.webp",
-    "texto": "Kitsune Records es el sello de Dany BPM, para todos los géneros hard y con distribución mundial. Lanzamos música propia y de artistas que comparten el mismo sonido.",
-    "email_demos": "demos@kitsunerecords.com",
-    "releases_playlist": "https://open.spotify.com/playlist/5qyHezokfUfmj7ctj2YGWg"
+  {
+   "fecha": "2026-11-20",
+   "titulo": "Felicità supera los 5 millones de reproducciones",
+   "texto": "El tema con la voz de María Fernández sigue creciendo y ya pasa de los cinco millones en Spotify.",
+   "imagen": "",
+   "enlace": "https://www.instagram.com/p/Df13kAGslpH/"
   },
-  "libro": {
-    "titulo": "El sueño de ser DJ",
-    "texto": "Conoce todos los pasos de Dany BPM, desde sus inicios hasta el éxito.",
-    "portada": "images/libro-el-sueno-de-ser-dj.webp",
-    "enlace": "https://amzn.to/34oi9ik"
+  {
+   "fecha": "2026-10-02",
+   "titulo": "Ya disponible: Dub-I-Dub",
+   "texto": "Versión original y extended mix, en todas las plataformas.",
+   "imagen": "",
+   "enlace": "https://open.spotify.com/artist/3E6p5In4n4lbmS6oVipW8R"
   },
-  "tienda_proximamente": "Próximamente: nuevos sample packs y plugins de Dany BPM.",
-  "tour": [
-    {
-      "fecha": "2026-12-05",
-      "evento": "Aniversario MR Dance Club",
-      "lugar": "Monreal del Campo, Teruel"
-    },
-    {
-      "fecha": "2026-12-12",
-      "evento": "Live 90's & 2000",
-      "lugar": "León"
-    },
-    {
-      "fecha": "2026-12-19",
-      "evento": "6º Aniversario LOS40 Dance",
-      "lugar": "Las Ventas, Madrid"
-    },
-    {
-      "fecha": "2026-12-19",
-      "evento": "San-Bar",
-      "lugar": "Navas de Oro, Segovia"
-    },
-    {
-      "fecha": "2026-12-25",
-      "evento": "Tardeo Remember WOW",
-      "lugar": "Manresa, Barcelona"
-    },
-    {
-      "fecha": "2026-12-26",
-      "evento": "Ballena Sound",
-      "lugar": "Santander, Cantabria"
-    },
-    {
-      "fecha": "2026-12-26",
-      "evento": "Winter Pueblos",
-      "lugar": "Almanza, León"
-    },
-    {
-      "fecha": "2026-12-31",
-      "evento": "Gala Feliz 2027",
-      "lugar": "TVE - La 1"
-    },
-    {
-      "fecha": "2027-01-09",
-      "evento": "Winter Fest",
-      "lugar": "Navares, Murcia"
-    },
-    {
-      "fecha": "2027-01-09",
-      "evento": "Happystar",
-      "lugar": "El Perelló, Tarragona"
-    },
-    {
-      "fecha": "2027-01-23",
-      "evento": "Tributo Pont Aeri Manresa",
-      "lugar": "WOW Manresa, Barcelona"
-    },
-    {
-      "fecha": "2027-01-30",
-      "evento": "Remember Paradise - Fabrik",
-      "lugar": "Madrid"
-    },
-    {
-      "fecha": "2027-02-06",
-      "evento": "Carnaval",
-      "lugar": "Ayora, Valencia"
-    },
-    {
-      "fecha": "2027-02-20",
-      "evento": "Aniversario Makineros",
-      "lugar": "Sils, Girona"
-    },
-    {
-      "fecha": "2027-02-27",
-      "evento": "Tardeo Pop Hits",
-      "lugar": "Vilanova i la Geltrú, Barcelona"
-    },
-    {
-      "fecha": "2027-02-27",
-      "evento": "Andorra",
-      "lugar": "Próximamente"
-    }
-  ],
-  "tour_fotos": [
-    {
-      "imagen": "images/tour-makineros-fabrik.webp",
-      "pie": "Makineros XXL · Fabrik, Madrid"
-    },
-    {
-      "imagen": "images/tour-ifema-1.webp",
-      "pie": "Oro Viejo · IFEMA, Madrid"
-    },
-    {
-      "imagen": "images/tour-fabrik.webp",
-      "pie": "Fabrik, Madrid"
-    },
-    {
-      "imagen": "images/tour-ifema-2.webp",
-      "pie": "Oro Viejo · IFEMA, Madrid"
-    }
-  ],
-  "pack": {
-    "activo": true,
-    "etiqueta": "Free download",
+  {
+   "fecha": "2026-04-26",
+   "titulo": "Presentando remix \"Duro de pelar\" en Telecinco",
+   "texto": "Dany BPM presenta junto a Rebeca y Sofía Cristo el remix en Fiesta de Telecinco.",
+   "imagen": "",
+   "enlace": "https://www.instagram.com/p/DXmzF25DMuw/"
+  }
+ ],
+ "musica": {
+  "radio": {
+   "etiqueta": "Radio · Podcast",
+   "titulo": "LOS40 Hard Dance",
+   "texto": "Escucha el programa de Dany BPM en LOS40 Dance.",
+   "horario": "Domingos de 22:00 a 23:00",
+   "imagen": "images/los40-hard-dance.webp",
+   "enlace": "https://los40.com/podcast/los40-hard-dance-los40-os/"
+  },
+  "ultimo": {
+   "titulo": "Dub-I-Dub",
+   "subtitulo": "Dany BPM · Octubre 2026",
+   "portada": "images/dub-i-dub.webp",
+   "enlace": "https://open.spotify.com/album/6y7lUgYi7pLQCNZqfNYpTQ",
+   "spotify_tema": "https://open.spotify.com/album/6y7lUgYi7pLQCNZqfNYpTQ"
+  },
+  "top_hits_playlist": "https://open.spotify.com/playlist/0Wrr3yQG52mQoV7FU71ZB3",
+  "videoclip": {
+   "titulo": "Sube que te llevo",
+   "artistas": "Dany BPM x Me Das Mucho Amor",
+   "miniatura": "images/sube-que-te-llevo.webp",
+   "youtube": "https://www.youtube.com/watch?v=nWLSq2nfprY"
+  },
+  "sesiones_playlist": "https://www.youtube.com/playlist?list=PLJHHHzQYiSUNZr7foeB3MbNmWyKMY8L3_",
+  "descargas": [
+   {
     "titulo": "Makina Bases EP",
-    "texto": "Comenta la palabra MAKINA en mi reel y te las regalo 🎁 Te llega el enlace de descarga por mensaje al momento.",
+    "artista": "Dany BPM · 3 bases makineras",
     "portada": "images/makina-bases.webp",
-    "boton": "Ir al reel",
-    "enlace": "https://www.instagram.com/p/DhDoBRqMyNV/"
-  },
-  "seguidores": [
-    {
-      "red": "Instagram",
-      "cifra": 90000,
-      "url": "https://www.instagram.com/danybpm/"
-    },
-    {
-      "red": "TikTok",
-      "cifra": 31400,
-      "url": "https://www.tiktok.com/@djdanybpm"
-    },
-    {
-      "red": "YouTube",
-      "cifra": 30500,
-      "url": "https://www.youtube.com/danybpm"
-    }
+    "enlace": "https://www.instagram.com/p/DhDoBRqMyNV/",
+    "boton": "Comenta MAKINA 🎁"
+   },
+   {
+    "titulo": "Agárrame (Dany BPM Vice City Edit)",
+    "artista": "Chimbala x Omega",
+    "portada": "images/dl-agarrame.webp",
+    "archivo": "descargas/Chimbala x Omega - Agarrame (Dany BPM Vice City Edit).mp3"
+   },
+   {
+    "titulo": "Jamaican Bam Bam (Jumpstyle Remix)",
+    "artista": "Dany BPM",
+    "portada": "images/dl-jamaican-bam-bam.webp",
+    "archivo": "descargas/Dany BPM - Jamaican Bam Bam (Jumpstyle Remix).mp3"
+   },
+   {
+    "titulo": "Rumore Kimiko",
+    "artista": "Dany BPM",
+    "portada": "images/dl-rumore-kimiko.webp",
+    "archivo": "descargas/Dany BPM - Rumore Kimiko.mp3"
+   },
+   {
+    "titulo": "Disturbing Paradise (Dany BPM Bootleg)",
+    "artista": "Ueberrest",
+    "portada": "images/dl-ueberrest.webp",
+    "archivo": "descargas/Ueberrest - Disturbing Paradise (Dany BPM Bootleg).mp3"
+   }
   ]
+ },
+ "tienda": [],
+ "kitsune": {
+  "logo": "images/kitsune-logo.webp",
+  "texto": "Kitsune Records es el sello de Dany BPM, para todos los géneros hard y con distribución mundial. Lanzamos música propia y de artistas que comparten el mismo sonido.",
+  "email_demos": "demos@kitsunerecords.com",
+  "releases_playlist": "https://open.spotify.com/playlist/5qyHezokfUfmj7ctj2YGWg"
+ },
+ "libro": {
+  "titulo": "El sueño de ser DJ",
+  "texto": "Conoce todos los pasos de Dany BPM, desde sus inicios hasta el éxito.",
+  "portada": "images/libro-el-sueno-de-ser-dj.webp",
+  "enlace": "https://amzn.to/34oi9ik"
+ },
+ "tienda_proximamente": "Próximamente: nuevos sample packs y plugins de Dany BPM.",
+ "tour": [
+  {
+   "fecha": "2026-12-05",
+   "evento": "Aniversario MR Dance Club",
+   "lugar": "Monreal del Campo, Teruel"
+  },
+  {
+   "fecha": "2026-12-12",
+   "evento": "Live 90's & 2000",
+   "lugar": "León"
+  },
+  {
+   "fecha": "2026-12-19",
+   "evento": "6º Aniversario LOS40 Dance",
+   "lugar": "Las Ventas, Madrid"
+  },
+  {
+   "fecha": "2026-12-19",
+   "evento": "San-Bar",
+   "lugar": "Navas de Oro, Segovia"
+  },
+  {
+   "fecha": "2026-12-25",
+   "evento": "Tardeo Remember WOW",
+   "lugar": "Manresa, Barcelona"
+  },
+  {
+   "fecha": "2026-12-26",
+   "evento": "Ballena Sound",
+   "lugar": "Santander, Cantabria"
+  },
+  {
+   "fecha": "2026-12-26",
+   "evento": "Winter Pueblos",
+   "lugar": "Almanza, León"
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "Gala Feliz 2027",
+   "lugar": "TVE - La 1"
+  },
+  {
+   "fecha": "2027-01-09",
+   "evento": "Winter Fest",
+   "lugar": "Navares, Murcia"
+  },
+  {
+   "fecha": "2027-01-09",
+   "evento": "Happystar",
+   "lugar": "El Perelló, Tarragona"
+  },
+  {
+   "fecha": "2027-01-23",
+   "evento": "Tributo Pont Aeri Manresa",
+   "lugar": "WOW Manresa, Barcelona"
+  },
+  {
+   "fecha": "2027-01-30",
+   "evento": "Remember Paradise - Fabrik",
+   "lugar": "Madrid"
+  },
+  {
+   "fecha": "2027-02-06",
+   "evento": "Carnaval",
+   "lugar": "Ayora, Valencia"
+  },
+  {
+   "fecha": "2027-02-20",
+   "evento": "Aniversario Makineros",
+   "lugar": "Sils, Girona"
+  },
+  {
+   "fecha": "2027-02-27",
+   "evento": "Tardeo Pop Hits",
+   "lugar": "Vilanova i la Geltrú, Barcelona"
+  },
+  {
+   "fecha": "2027-02-27",
+   "evento": "Andorra",
+   "lugar": "Próximamente"
+  }
+ ],
+ "tour_fotos": [
+  {
+   "imagen": "images/tour-makineros-fabrik.webp",
+   "pie": "Makineros XXL · Fabrik, Madrid"
+  },
+  {
+   "imagen": "images/tour-ifema-1.webp",
+   "pie": "Oro Viejo · IFEMA, Madrid"
+  },
+  {
+   "imagen": "images/tour-fabrik.webp",
+   "pie": "Fabrik, Madrid"
+  },
+  {
+   "imagen": "images/tour-ifema-2.webp",
+   "pie": "Oro Viejo · IFEMA, Madrid"
+  }
+ ],
+ "pack": {
+  "activo": false,
+  "etiqueta": "Free download",
+  "titulo": "Makina Bases EP",
+  "texto": "Comenta la palabra MAKINA en mi reel y te las regalo 🎁 Te llega el enlace de descarga por mensaje al momento.",
+  "portada": "images/makina-bases.webp",
+  "boton": "Ir al reel",
+  "enlace": "https://www.instagram.com/p/DhDoBRqMyNV/"
+ },
+ "seguidores": [
+  {
+   "red": "Instagram",
+   "cifra": 90000,
+   "url": "https://www.instagram.com/danybpm/"
+  },
+  {
+   "red": "TikTok",
+   "cifra": 31400,
+   "url": "https://www.tiktok.com/@djdanybpm"
+  },
+  {
+   "red": "YouTube",
+   "cifra": 30500,
+   "url": "https://www.youtube.com/danybpm"
+  }
+ ],
+ "destacado": {
+  "activo": true,
+  "etiqueta": "TVE · La 1",
+  "titulo": "Nochevieja en TVE",
+  "texto": "Dany BPM, Rebeca y Sofía Cristo en la gala ¡Feliz 2027! con «Duro de Pelar (30 Aniversario Remix)». Mira la actuación completa.",
+  "youtube": "https://youtu.be/XMQkpeZ-8yQ",
+  "boton": "Ver en Instagram",
+  "enlace": "https://www.instagram.com/p/DhpxQeqs-td/"
+ }
 }

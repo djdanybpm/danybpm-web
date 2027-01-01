@@ -182,6 +182,26 @@ nav ul a:hover{color:var(--y);text-shadow:0 0 12px rgba(255,229,0,.55)}
 .tape.flip .a{transform:translateY(-50%) rotate(3.5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-3.5deg)}
 @media(max-width:760px){.tape .a{transform:translateY(-50%) rotate(-5deg)}.tape .b{transform:translateY(-50%) rotate(5deg)}.tape.flip .a{transform:translateY(-50%) rotate(5deg)}.tape.flip .b{transform:translateY(-50%) rotate(-5deg)}}
 </style>
+<style>
+#gala{padding-top:0}
+.gala{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;background:linear-gradient(135deg,#ffe500,#ffd000);color:#000;padding:clamp(24px,4vw,56px);position:relative;overflow:hidden}
+.gala::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border:42px solid rgba(0,0,0,.06);border-radius:50%;pointer-events:none}
+.gala .vb{position:relative;z-index:1;aspect-ratio:16/9;background:#000;border:0;padding:0;cursor:pointer;overflow:hidden;display:block;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gala .vb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gala .vb:hover img{transform:scale(1.04)}
+.gala .vb .pl{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#000;display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:.2s}
+.gala .vb .pl::after{content:"";border-left:28px solid var(--y);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.gala .vb:hover .pl{transform:scale(1.1)}
+.gala .vb .live{position:absolute;left:14px;top:14px;background:#e3002b;color:#fff;font:800 12px Inter,sans-serif;padding:6px 10px;text-transform:uppercase;letter-spacing:.06em}
+.gala .vb iframe{width:100%;height:100%;border:0;display:block}
+.gala .tx{position:relative;z-index:1}
+.gala .lbl{display:inline-block;background:#000;color:var(--y);font-weight:800;font-size:13px;padding:6px 12px;text-transform:uppercase;letter-spacing:.06em}
+.gala h3{font-size:clamp(44px,6vw,88px);margin:16px 0 10px;color:#000;line-height:.92}
+.gala p{margin:0 0 24px;font-size:18px;font-weight:600;max-width:42ch}
+.gala .btn{background:#000;color:var(--y);border-color:#000}.gala .btn:hover{background:#fff;color:#000;border-color:#fff}
+@media(max-width:760px){.gala{grid-template-columns:1fr;gap:24px}.gala .vb .pl{width:72px;height:72px}}
+</style>
+<section id="gala" hidden><div class="wrap"><div class="gala" id="galaBox"></div></div></section>
 <div class="tape" aria-hidden="true" data-t="0"><div class="s b"><div></div></div><div class="s a"><div></div></div></div>
 <style>
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
@@ -300,7 +320,9 @@ a.card:hover{border-color:var(--y);transform:translateY(-4px)}
 @media(max-width:760px){.pack.tz{grid-template-columns:1fr}.pack .cvr{max-width:360px}}
 .dls h3{font-size:clamp(40px,6vw,72px);margin-bottom:8px}
 .dls>p{color:var(--mute);margin:0 0 28px}
-.dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dlg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.dl.dlx{border-color:var(--y)}.dl .dlk{background:var(--y);color:#000;border-color:var(--y);text-align:center;font-size:13px}
+@media(max-width:1100px){.dlg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dl{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
 .dl img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .dl .b{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -495,6 +517,11 @@ function render(d){
   $('bioTxt').innerHTML=String(b.texto||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
   $('stats').innerHTML=(b.cifras||[]).map(c=>`<div><b>${esc(c.numero)}</b><span>${esc(c.texto)}</span></div>`).join('');
 
+
+  const ft=d.destacado||{};
+  {const fid=(String(ft.youtube||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+  if(ft.activo&&fid){$('galaBox').innerHTML=`<button class="vb" id="galaV" aria-label="Reproducir ${esc(ft.titulo)}"><img src="https://i.ytimg.com/vi/${fid}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${fid}/hqdefault.jpg'" alt="${esc(ft.titulo)}" loading="lazy"><span class="live">📺 ${esc(ft.etiqueta||'')}</span><span class="pl"></span></button><div class="tx"><span class="lbl">🎆 Actuación completa</span><h3>${esc(ft.titulo)}</h3><p>${esc(ft.texto)}</p>${ft.enlace?`<a class="btn" href="${esc(ft.enlace)}" target="_blank" rel="noopener">${esc(ft.boton||'Ver')}</a>`:''}</div>`;$('gala').hidden=false;
+    $('galaV').addEventListener('click',e=>{const b=e.currentTarget;if(b.querySelector('iframe'))return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${fid}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(ft.titulo)}"></iframe>`})}}
   const news=d.noticias||[];
   $('newsList').innerHTML=news.map(n=>link(n.enlace,`${n.imagen?`<div class="img">${img(n.imagen,n.titulo)}</div>`:''}<div class="body"><time>${fmt(n.fecha)}</time><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></div>`,'card')).join('');
 
@@ -535,7 +562,7 @@ function render(d){
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account',String(pk.cuenta))}
   const dls=m.descargas||[];
   if(dls.length){
-    $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small><a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a></div></div>`).join('')}</div>`;
+    $('descargas').innerHTML=`<h3>Free downloads</h3><p>Descarga gratis, sin registros. Para pinchar o para escuchar.</p><div class="dlg">${dls.map(t=>`<div class="dl${t.enlace?' dlx':''}">${t.portada?`<img src="${esc(t.portada)}" alt="${esc(t.titulo)}" loading="lazy">`:''}<div class="b"><h4>${esc(t.titulo)}</h4><small>${esc(t.artista)}</small>${t.enlace?`<a class="btn dlk" href="${esc(t.enlace)}" target="_blank" rel="noopener">${esc(t.boton||'Conseguirlo')}</a>`:`<a class="btn dlb" href="${esc(t.archivo)}" download>Descarga gratis</a>`}</div></div>`).join('')}</div>`;
     $('msoc').innerHTML=(d.redes||[]).filter(r=>/spotify|instagram|youtube|soundcloud/i.test(r.nombre)).map(r=>`<a class="btn${/spotify/i.test(r.nombre)?'':' ghost'}" href="${esc(r.url)}" target="_blank" rel="noopener">Sígueme en ${esc(r.nombre)}</a>`).join('');
     let mlOn=false;const mlLoad=()=>{if(mlOn)return;mlOn=true;if(!window.ml){(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2872494')}};
     $('descargas').addEventListener('click',e=>{if(e.target.closest('.dlb')){mlLoad();setTimeout(()=>{$('modal').hidden=false;$('mx').focus()},400)}});
