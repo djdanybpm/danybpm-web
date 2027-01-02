@@ -40,7 +40,12 @@ for t in d.get('tour',[]):
     events.append({"@type":"MusicEvent","name":f"Dany BPM · {t.get('evento','')}","startDate":f,
       "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
       "location":{"@type":"Place","name":lugar,"address":{"@type":"PostalAddress","addressLocality":lugar,"addressCountry":"ES"}},
-      "performer":{"@id":SITE+"#dany-bpm"},"image":SITE+"images/compartir.jpg","url":SITE+"#tour"})
+      "performer":{"@id":SITE+"#dany-bpm"},"image":SITE+"images/compartir.jpg","url":SITE+"#tour",
+      "description":f"Dany BPM en directo en {t.get('evento','')} ({lugar})."})
+    ev=events[-1]
+    if t.get('fin'): ev['endDate']=t['fin']
+    if t.get('organizador'): ev['organizer']={"@type":"Organization","name":t['organizador'],**({"url":t['organizador_web']} if t.get('organizador_web') else {})}
+    if t.get('entradas'): ev['offers']={"@type":"Offer","url":t['entradas'],"availability":"https://schema.org/InStock",**({"price":str(t['precio']),"priceCurrency":"EUR"} if t.get('precio') else {})}
 graph={"@context":"https://schema.org","@graph":[person,website,label]+events}
 ld='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 
